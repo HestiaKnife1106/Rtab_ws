@@ -1,0 +1,10 @@
+# Goal
+float64 distance_to_pose
+float64 linear_tolerance
+float64 orientation_tolerance
+---
+# Result
+bool success
+---
+# Feedback
+float64 distance_remaining

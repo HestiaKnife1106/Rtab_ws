@@ -1,0 +1,124 @@
+==============================================================
+  ROS 2 + RTAB-Map + Nav2 安裝指令
+  （Humble 與 Jazzy 兩個版本）
+==============================================================
+
+【先確認版本】
+  ROS 2 Humble  ->  Ubuntu 22.04 (jammy)
+  ROS 2 Jazzy   ->  Ubuntu 24.04 (noble)
+  ※ ROS 版本必須對應 Ubuntu 版本，不能混用！
+
+  查詢自己的 Ubuntu 版本：
+    lsb_release -a
+
+  ※ 注意：安裝 ROS 2 時「不會」一起安裝 RTAB-Map 和 Nav2，
+    必須在第三、四部分另外安裝。
+
+
+==============================================================
+ 第一部分：共同前置步驟（Humble、Jazzy 都要做）
+==============================================================
+
+# 1. 設定語系（UTF-8）
+sudo apt update && sudo apt install -y locales
+sudo locale-gen en_US en_US.UTF-8
+sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+export LANG=en_US.UTF-8
+
+# 2. 啟用 Ubuntu universe 套件庫
+sudo apt install -y software-properties-common
+sudo add-apt-repository universe
+
+# 3. 加入 ROS 2 apt 來源
+sudo apt update && sudo apt install -y curl
+export ROS_APT_SOURCE_VERSION=$(curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest | grep -F "tag_name" | awk -F\" '{print $4}')
+curl -L -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release && echo ${UBUNTU_CODENAME:-${VERSION_CODENAME}})_all.deb"
+sudo dpkg -i /tmp/ros2-apt-source.deb
+
+# 4. 更新系統
+sudo apt update
+sudo apt upgrade -y
+
+
+==============================================================
+ 第二部分：安裝 ROS 2（擇一）
+==============================================================
+
+---------- 【A】Humble（Ubuntu 22.04）----------
+
+sudo apt install -y ros-humble-desktop ros-dev-tools
+
+# 自動 source（每次開終端機就會生效）
+echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+
+
+---------- 【B】Jazzy（Ubuntu 24.04）----------
+
+sudo apt install -y ros-jazzy-desktop ros-dev-tools
+
+# 自動 source（每次開終端機就會生效）
+echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+
+
+---------- 初始化 rosdep（兩個版本都要做，只需做一次）----------
+
+sudo rosdep init
+rosdep update
+
+
+==============================================================
+ 第三部分：安裝 Nav2
+==============================================================
+
+【Humble】
+sudo apt install -y ros-humble-navigation2 ros-humble-nav2-bringup
+
+【Jazzy】
+sudo apt install -y ros-jazzy-navigation2 ros-jazzy-nav2-bringup
+
+
+==============================================================
+ 第四部分：安裝 RTAB-Map
+==============================================================
+
+【Humble】
+sudo apt install -y ros-humble-rtabmap-ros
+
+【Jazzy】
+sudo apt install -y ros-jazzy-rtabmap-ros
+
+
+==============================================================
+ 第五部分：其他常用套件（選裝，依需求）
+==============================================================
+
+【Humble】
+# 感測器：Velodyne 光達、點雲轉雷射、RealSense 相機
+sudo apt install -y ros-humble-velodyne ros-humble-pointcloud-to-laserscan ros-humble-realsense2-camera
+# 模擬：Gazebo、TurtleBot3
+sudo apt install -y ros-humble-ros-gz ros-humble-turtlebot3 ros-humble-turtlebot3-simulations
+
+【Jazzy】
+# 感測器：Velodyne 光達、點雲轉雷射、RealSense 相機
+sudo apt install -y ros-jazzy-velodyne ros-jazzy-pointcloud-to-laserscan ros-jazzy-realsense2-camera
+# 模擬：Gazebo、TurtleBot3
+sudo apt install -y ros-jazzy-ros-gz ros-jazzy-turtlebot3 ros-jazzy-turtlebot3-simulations
+
+
+==============================================================
+ 第六部分：確認是否安裝成功
+==============================================================
+
+# 確認 ROS 2 版本（應顯示 humble 或 jazzy）
+echo $ROS_DISTRO
+
+# 確認 Nav2、RTAB-Map 有沒有裝好（有列出套件名稱就代表成功）
+ros2 pkg list | grep nav2
+ros2 pkg list | grep rtabmap
+
+# ROS 2 基本測試：開兩個終端機分別執行
+ros2 run demo_nodes_cpp talker
+ros2 run demo_nodes_py listener
+# listener 有收到 "Hello World" 就代表 ROS 2 正常

@@ -1,0 +1,271 @@
+controller_server:
+  ros__parameters:
+    controller_frequency: 20.0
+    costmap_update_timeout: 0.30
+    min_x_velocity_threshold: 0.001
+    min_y_velocity_threshold: 0.5
+    min_theta_velocity_threshold: 0.001
+    failure_tolerance: 0.3
+    progress_checker_plugins: ["progress_checker"]
+    goal_checker_plugins: ["general_goal_checker"] # "precise_goal_checker"
+    controller_plugins: ["FollowPath"]
+    use_realtime_priority: false
+
+    # Progress checker parameters
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.1   # 原本 0.5
+      movement_time_allowance: 20.0   # 原本 10.0
+    # Goal checker parameters
+    #precise_goal_checker:
+    #  plugin: "nav2_controller::SimpleGoalChecker"
+    #  xy_goal_tolerance: 0.25
+    #  yaw_goal_tolerance: 0.25
+    #  stateful: True
+    general_goal_checker:
+      stateful: True
+      plugin: "nav2_controller::SimpleGoalChecker"
+      xy_goal_tolerance: 0.25 # 原本 0.18；Nav2 預設值。RotationShim 進到這個距離內就會停下來原地轉向
+      yaw_goal_tolerance: 0.18 #0.12
+    FollowPath:
+      # MPPI 外面包一層 RotationShim。MPPI 到終點附近不會減速，會開過頭繞圈；
+      # 加了 rotate_to_goal_heading 之後，一進到 xy_goal_tolerance 內就停下來、原地轉到終點朝向。
+      # 下面 MPPI 的參數照舊放在 FollowPath 底下，由 RotationShim 轉給 MPPI。
+      plugin: "nav2_rotation_shim_controller::RotationShimController"
+      primary_controller: "nav2_mppi_controller::MPPIController"
+      rotate_to_goal_heading: true        # 到終點附近時原地轉向
+      rotate_to_heading_angular_vel: 0.6  # 預設 1.8 太快；跟 min_wz_filter 的 min_wz 一致
+      max_angular_accel: 1.0              # 跟 MPPI 的 az_max 一致
+      angular_dist_threshold: 0.785       # 出發時車頭跟路徑差超過 45° 才先原地轉正
+      angular_disengage_threshold: 0.3925 # 轉到差 22.5° 內就交回給 MPPI
+      forward_sampling_distance: 0.5
+      use_path_orientations: true         # 用路徑上的朝向；倒車段才不會被轉成車頭朝後
+      rotate_to_heading_once: true        # 同一個目標只在出發時轉正一次，路上不會一直被打斷
+      simulate_ahead_time: 1.0
+      closed_loop: false                  # 原本 true；用 odom 速度加速，車子沒動 odom 就是 0，會卡在 0.05 rad/s 轉不動
+      # ---- 以下是 MPPI（primary_controller）的參數 ----
+      time_steps: 56 #50 # 56
+      model_dt: 0.05 # 0.01 (1/controller_frequency) <= model_dt
+      # num_samples: 2000
+      batch_size: 2000 #1500 # 2000
+      ax_max: 1.0 # 原本 0.4；每步只能加 0.02 m/s，剛好卡在 Tracer 起步門檻，起步不了
+      ax_min: -0.3
+      ay_max: 3.0
+      ay_min: -3.0
+      az_max: 1.0
+      vx_std: 0.1 #0.2
+      vy_std: 0.2
+      wz_std: 0.15 #0.15 #0.2
+      vx_max: 0.15 # 起步問題已由 min_wz_filter 的 min_vx 補償解決；0.3 會在終點開過頭
+      vx_min: -0.1 # 原本 -0.3；避免後退比前進還快
+      vy_max: 0.5
+      wz_max: 1.9 # 0.5 #1.9
+      iteration_count: 1
+      prune_distance: 1.7
+      transform_tolerance: 0.1
+      temperature: 0.3
+      gamma: 0.015
+      motion_model: "DiffDrive"
+      visualize: true
+      publish_optimal_trajectory: true
+      regenerate_noises: true
+      TrajectoryVisualizer:
+        trajectory_step: 5
+        time_step: 3
+      AckermannConstraints:
+        min_turning_r: 0.2
+      critics:
+        [
+          "ConstraintCritic",
+          "CostCritic",
+          "GoalCritic",
+          "GoalAngleCritic",
+          "PathAlignCritic",
+          # "PreferForwardCritic",
+          "PathFollowCritic",
+          "PathAngleCritic",
+          "TwirlingCritic"
+        ]
+      ConstraintCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 5.5 # 原本為 4.0
+      GoalCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 6.0 # 6.0 5.0
+        threshold_to_consider: 1.4 # Nav2 預設值；2.0 跟路徑評分拉扯，1.0 太晚往終點收、會開過頭
+      GoalAngleCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 3.0 # 3.0 # i have modified this from 3.0 to 1.0
+        threshold_to_consider: 0.3 # 直到機器人退到距離終點 10 公分以內之前，都不要去管最終的車身朝向，先給我退進去再說
+      PreferForwardCritic:
+        enabled: false
+        cost_power: 1
+        cost_weight: 5.0
+        threshold_to_consider: 0.5
+      CostCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 16.0 # 3.81
+        near_collision_cost: 253
+        critical_cost: 300.0
+        consider_footprint: true # set to true to consider the robot footprint in cost calculations # 原本為 false
+        collision_cost: 1000000.0
+        near_goal_distance: 1.0 #1.0
+        trajectory_point_step: 2
+      PathAlignCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 5.0 # 8.0
+        max_path_occupancy_ratio: 0.05
+        trajectory_point_step: 4
+        threshold_to_consider: 0.5 #0.2 # 0.5
+        offset_from_furthest: 3 # 20 # 短距離篩選的路徑點比較少
+        use_path_orientations: false # 這樣 MPPI 就會乖乖照著 Planner 算出來的倒車角度去執行，不會隨意切換成往前開
+      PathFollowCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 5.0
+        offset_from_furthest: 5
+        threshold_to_consider: 0.8 #0.2 # 1.4
+      PathAngleCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 2.0 # 6.0 # 2.0
+        offset_from_furthest: 4
+        threshold_to_consider: 0.5 # 0.5
+        max_angle_to_furthest: 1.0   # 原本 1.0
+        mode: 0
+      TwirlingCritic:
+        enabled: false
+        twirling_cost_power: 1
+        twirling_cost_weight: 10.0
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      update_frequency: 5.0
+      publish_frequency: 2.0
+      global_frame: odom # original: map
+      robot_base_frame: base_link
+      use_sim_time: False
+      rolling_window: true
+      width: 5 # x-axis of the robot # orignal: 48
+      height: 5 # y-axis of the robot # original: 3
+      resolution: 0.05
+      robot_radius: 0.25
+      footprint: "[[0.25, 0.25], [0.25, -0.25], [-0.25, -0.25], [-0.25, 0.25]]"
+      footprint_padding: 0.0005
+      # 只用 lidar 避障。要讓相機參與避障，在 voxel_layer 後面加回 "stvl_layer"（下面的設定有保留）
+      plugins: ["static_layer", "voxel_layer", "inflation_layer"]
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 5.0
+        # 原本 0.4；在窄通道會把車一直往遠離牆的一側推。global costmap 仍保持 0.4，讓規劃路徑走中間。
+        # 小於車身外接圓半徑 0.354 m，MPPI 會改用完整 footprint 做碰撞檢查（會有警告，但功能正常）。
+        inflation_radius: 0.15
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_topic: /map
+        map_subscribe_transient_local: true
+      voxel_layer:
+        plugin: "nav2_costmap_2d::VoxelLayer"
+        enabled: True
+        publish_voxel_map: False  # 原本 True；STVL 也發布 /local_costmap/voxel_grid（型態不同），避免衝突
+        origin_z: 0.0
+        z_resolution: 0.0625  # 原本 0.05 × 16 = 0.8 m，桌面高度附近容易被切掉；改成 0.0625 × 16 = 1.0 m
+        z_voxels: 16          # VoxelLayer 上限是 16
+        max_obstacle_height: 2.0
+        mark_threshold: 0
+        observation_sources: scan  # 只放 lidar；相機移到下面的 stvl_layer
+        observation_persistence: 5  # How long to store messages in a buffer to add to costmap before removing them (s).
+        scan:
+            topic: /scan
+            max_obstacle_height: 2.0
+            clearing: True
+            marking: True
+            data_type: "LaserScan"
+            raytrace_max_range: 3.0
+            raytrace_min_range: 0.0
+            obstacle_max_range: 2.5
+            obstacle_min_range: 0.0
+      # 相機避障（STVL）：雷達裝在 0.71 m 高、幾乎水平掃描，看不到薄桌面，靠相機補這個死角。
+      # 原本相機放在 voxel_layer，偶爾閃一下的雜訊會被標成障礙物而且清不掉；
+      # STVL 的標記會隨時間消失，相機視野內沒再看到的格子消失得更快。
+      stvl_layer:
+        plugin: "spatio_temporal_voxel_layer/SpatioTemporalVoxelLayer"
+        enabled: true
+        voxel_decay: 5.0            # 秒；離開相機視野（例如太近、在視野下方）的障礙物記住 5 秒
+        decay_model: 0              # 0 = 線性
+        voxel_size: 0.05
+        track_unknown_space: true
+        mark_threshold: 0
+        update_footprint_enabled: true
+        combination_method: 1       # 1 = 跟其他層取最大值
+        origin_z: 0.0
+        publish_voxel_map: true     # RViz 用 PointCloud2 顯示 /local_costmap/voxel_grid，可看到相機標的點
+        transform_tolerance: 0.2
+        mapping_mode: false
+        map_save_duration: 60.0
+        observation_sources: camera_mark camera_clear
+        camera_mark:
+          data_type: PointCloud2
+          topic: /camera/camera/depth/color/points
+          marking: true
+          clearing: false
+          obstacle_range: 1.6          # 相機要 1.7 m 外才看得到地板，1.6 就不會把地板標成障礙物
+          min_obstacle_height: 0.2     # 相機量到的地板高度在 +0.10～+0.20
+          max_obstacle_height: 0.85    # 原本 1.0；相機前方約 0.5 m、0.85～0.90 m 高會固定出現假點。一般桌面約 0.72～0.76 m，仍偵測得到
+          expected_update_rate: 0.0
+          observation_persistence: 0.0 # 每次更新只用最新一幀，偶爾閃一下的雜訊比較少被標到
+          inf_is_valid: false
+          filter: "passthrough"
+          voxel_min_points: 0          # 不用：實測雜訊每格點數（最多 14）比真實物體（中位數 6）還多
+          clear_after_reading: true
+        camera_clear:
+          data_type: PointCloud2
+          topic: /camera/camera/depth/color/points
+          marking: false
+          clearing: true
+          min_z: 0.1                   # 視野錐的近端（m）
+          max_z: 2.5                   # 視野錐的遠端（m）
+          horizontal_fov_angle: 1.22   # 實測 70°
+          vertical_fov_angle: 0.77     # 實測 44°
+          decay_acceleration: 15.0     # 視野內沒再看到的格子約 0.8 秒消失；真實物體會一直被重新標記
+          model_type: 0                # 0 = 深度相機
+      # voxel_layer:
+      #   plugin: "nav2_costmap_2d::VoxelLayer"
+      #   enabled: True
+      #   publish_voxel_map: True
+      #   origin_z: 0.0
+      #   z_resolution: 0.05
+      #   z_voxels: 16
+      #   max_obstacle_height: 2.0
+      #   mark_threshold: 0
+      #   observation_sources: pointcloud
+      #   pointcloud:
+      #       topic: /velodyne_points
+      #       max_obstacle_height: 2.0
+      #       clearing: True
+      #       marking: True
+      #       raytrace_max_range: 3.0
+      #       raytrace_min_range: 0.0
+      #       obstacle_max_range: 2.5
+      #       obstacle_min_range: 0.0
+      #       data_type: "PointCloud2"
+      always_send_full_costmap: True
+
+  # Not included in course
+  # local_costmap_client:
+  #   ros__parameters:
+  #     use_sim_time: False
+  # local_costmap_rclcpp_node:
+  #   ros__parameters:
+  #     use_sim_time: False
+
+  # Not included in course
+# controller_server_rclcpp_node:
+#   ros__parameters:
+#     use_sim_time: False

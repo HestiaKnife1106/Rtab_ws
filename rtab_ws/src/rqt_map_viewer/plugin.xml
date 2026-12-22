@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<library path="rqt_map_viewer">
+  <class name="MapViewerPlugin"
+         type="rqt_map_viewer.map_plugin.MapViewerPlugin"
+         base_class_type="rqt_gui_py::Plugin">
+    <description>
+      RQt plugin to visualize map and robot pose.
+    </description>
+    <qtgui>
+      <group>
+        <label>Visualization</label>
+      </group>
+      <label>Map Viewer Plugin</label>
+      <icon type="theme">system-help</icon>
+      <statustip>Great user interface to provide real value.</statustip>
+    </qtgui>
+  </class>
+</library>

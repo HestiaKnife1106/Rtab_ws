@@ -1,0 +1,713 @@
+訊息記錄檔：/home/robotics/Downloads/rtab_ws_test/spin_tools/demo_logs/demo_20261124_173642.log
+連線到 Nav2 ...
+ScanMatcher: 收到地圖 463x334
+開始 任務一 A-B-C-D-C-B-A
+[定位修正 A] 吻合度 0.48 → 0.82，位置差 0.155 m，角度差 +0.3°
+到達 A，按「繼續」或在終端機按 Enter 前往下一步
+
+========== A → B ==========
+直線行駛到 B：距離 1.67 m，方向 -29.8°
+[定位修正 B 接近中] 吻合度 0.82 → 0.82，位置差 0.011 m，角度差 +0.0°
+[定位修正 B 接近中] 差距在比對雜訊範圍內，不修正
+straight: 剩 1.67 m, 側向 +0.000 m, 車頭差 +2.0°, v=0.35, wz=-0.03
+straight: 剩 1.67 m, 側向 +0.000 m, 車頭差 +2.0°, v=0.35, wz=-0.03
+straight: 剩 1.58 m, 側向 -0.000 m, 車頭差 -0.8°, v=0.35, wz=+0.01
+straight: 剩 1.39 m, 側向 -0.001 m, 車頭差 +0.9°, v=0.35, wz=-0.01
+straight: 剩 1.20 m, 側向 +0.005 m, 車頭差 +2.0°, v=0.35, wz=-0.04
+[定位修正 B 接近中 2] 吻合度 0.67 → 0.80，位置差 0.051 m，角度差 +1.7°
+straight: 剩 0.93 m, 側向 +0.012 m, 車頭差 +0.1°, v=0.35, wz=-0.01
+straight: 剩 0.71 m, 側向 +0.051 m, 車頭差 -1.1°, v=0.35, wz=-0.04
+straight: 剩 0.52 m, 側向 +0.049 m, 車頭差 -1.9°, v=0.35, wz=-0.03
+straight: 剩 0.33 m, 側向 +0.042 m, 車頭差 -2.8°, v=0.29, wz=-0.02
+straight: 剩 0.18 m, 側向 +0.033 m, 車頭差 -3.6°, v=0.20, wz=-0.00
+straight: 剩 0.08 m, 側向 +0.027 m, 車頭差 -3.8°, v=0.09, wz=+0.00
+straight: 剩 0.05 m, 側向 +0.025 m, 車頭差 -4.4°, v=0.03, wz=+0.00
+straight: 剩 0.04 m, 側向 +0.024 m, 車頭差 -3.4°, v=0.03, wz=+0.00
+straight: 剩 0.04 m, 側向 +0.024 m, 車頭差 -4.3°, v=0.03, wz=+0.00
+straight: 剩 0.02 m, 側向 +0.023 m, 車頭差 -3.7°, v=0.03, wz=+0.00
+到達 B：沿直線剩 +0.012 m，側向 +0.022 m，車頭差 -3.3°
+[定位修正 B] 吻合度 0.51 → 0.71，位置差 0.020 m，角度差 +3.0°
+停好後離 B 0.044 m
+到達 B，按「繼續」或在終端機按 Enter 前往下一步
+
+========== B → C ==========
+直線行駛到 C：距離 5.47 m，方向 -25.6°
+straight: 剩 5.47 m, 側向 +0.000 m, 車頭差 -6.6°, v=0.35, wz=+0.10
+straight: 剩 5.46 m, 側向 -0.000 m, 車頭差 -5.6°, v=0.35, wz=+0.09
+straight: 剩 5.38 m, 側向 -0.006 m, 車頭差 -2.1°, v=0.35, wz=+0.04
+straight: 剩 5.20 m, 側向 -0.006 m, 車頭差 +0.6°, v=0.35, wz=-0.00
+straight: 剩 5.03 m, 側向 -0.006 m, 車頭差 -0.1°, v=0.35, wz=+0.01
+straight: 剩 4.85 m, 側向 -0.007 m, 車頭差 -0.7°, v=0.35, wz=+0.02
+straight: 剩 4.66 m, 側向 -0.011 m, 車頭差 -0.4°, v=0.35, wz=+0.02
+straight: 剩 4.47 m, 側向 -0.016 m, 車頭差 +0.3°, v=0.35, wz=+0.01
+straight: 剩 4.28 m, 側向 -0.014 m, 車頭差 +1.2°, v=0.35, wz=-0.00
+straight: 剩 4.10 m, 側向 -0.007 m, 車頭差 +1.6°, v=0.35, wz=-0.02
+straight: 剩 3.91 m, 側向 -0.000 m, 車頭差 +1.7°, v=0.35, wz=-0.03
+straight: 剩 3.73 m, 側向 +0.008 m, 車頭差 +1.3°, v=0.35, wz=-0.03
+straight: 剩 3.54 m, 側向 +0.014 m, 車頭差 +0.3°, v=0.35, wz=-0.02
+straight: 剩 3.37 m, 側向 +0.024 m, 車頭差 +0.5°, v=0.35, wz=-0.03
+straight: 剩 3.19 m, 側向 +0.043 m, 車頭差 +0.5°, v=0.35, wz=-0.05
+straight: 剩 3.01 m, 側向 +0.047 m, 車頭差 -0.5°, v=0.35, wz=-0.04
+straight: 剩 2.82 m, 側向 +0.046 m, 車頭差 -2.1°, v=0.35, wz=-0.02
+straight: 剩 2.63 m, 側向 +0.037 m, 車頭差 -3.1°, v=0.35, wz=+0.01
+straight: 剩 2.45 m, 側向 +0.029 m, 車頭差 -2.6°, v=0.35, wz=+0.01
+straight: 剩 2.26 m, 側向 +0.022 m, 車頭差 -1.7°, v=0.35, wz=+0.00
+[定位修正 C 接近中] 吻合度 0.54 → 0.61，位置差 0.096 m，角度差 +0.0°
+straight: 剩 2.02 m, 側向 +0.019 m, 車頭差 -1.3°, v=0.35, wz=-0.00
+straight: 剩 1.79 m, 側向 +0.058 m, 車頭差 -1.3°, v=0.35, wz=-0.04
+straight: 剩 1.57 m, 側向 +0.087 m, 車頭差 -2.1°, v=0.35, wz=-0.06
+straight: 剩 1.39 m, 側向 +0.077 m, 車頭差 -4.2°, v=0.35, wz=-0.02
+straight: 剩 1.23 m, 側向 +0.063 m, 車頭差 -6.0°, v=0.35, wz=+0.02
+[定位修正 C 接近中 2] 吻合度 0.45 → 0.56，位置差 0.045 m，角度差 +2.0°
+straight: 剩 0.98 m, 側向 +0.036 m, 車頭差 -5.6°, v=0.35, wz=+0.05
+straight: 剩 0.78 m, 側向 +0.052 m, 車頭差 -1.9°, v=0.35, wz=-0.03
+straight: 剩 0.59 m, 側向 +0.056 m, 車頭差 -0.3°, v=0.35, wz=-0.06
+straight: 剩 0.40 m, 側向 +0.052 m, 車頭差 -2.4°, v=0.32, wz=-0.04
+straight: 剩 0.24 m, 側向 +0.042 m, 車頭差 -5.2°, v=0.24, wz=+0.01
+straight: 剩 0.12 m, 側向 +0.029 m, 車頭差 -7.7°, v=0.14, wz=+0.04
+straight: 剩 0.06 m, 側向 +0.021 m, 車頭差 -7.3°, v=0.05, wz=+0.02
+straight: 剩 0.04 m, 側向 +0.019 m, 車頭差 -6.7°, v=0.03, wz=+0.01
+straight: 剩 0.04 m, 側向 +0.018 m, 車頭差 -6.9°, v=0.03, wz=+0.01
+straight: 剩 0.01 m, 側向 +0.016 m, 車頭差 -5.0°, v=0.03, wz=+0.01
+到達 C：沿直線剩 +0.011 m，側向 +0.016 m，車頭差 -5.5°
+[定位修正 C] 吻合度 0.45 → 0.61，位置差 0.051 m，角度差 +4.2°
+停好後離 C 0.070 m
+前後差 +4.4 cm，沿車頭方向微調
+微調完成：前後還差 +1.0 cm
+微調後離 C 0.055 m
+車頭差 -7.3°，慢慢補轉到 -31.0°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-23.7°, target=-31.0°, error=-7.3°
+current=-24.5°, target=-31.0°, error=-6.5°
+current=-24.5°, target=-31.0°, error=-6.5°
+current=-24.5°, target=-31.0°, error=-6.5°
+current=-24.5°, target=-31.0°, error=-6.5°
+current=-24.5°, target=-31.0°, error=-6.5°
+current=-24.5°, target=-31.0°, error=-6.5°
+current=-24.9°, target=-31.0°, error=-6.1°
+current=-25.3°, target=-31.0°, error=-5.7°
+current=-25.3°, target=-31.0°, error=-5.7°
+current=-25.3°, target=-31.0°, error=-5.7°
+current=-25.3°, target=-31.0°, error=-5.7°
+current=-26.1°, target=-31.0°, error=-4.9°
+current=-26.3°, target=-31.0°, error=-4.7°
+current=-27.1°, target=-31.0°, error=-3.9°
+current=-28.2°, target=-31.0°, error=-2.8°
+current=-29.5°, target=-31.0°, error=-1.5°
+Rotation finished
+到達 C，按「繼續」或在終端機按 Enter 前往下一步
+
+========== C 原地旋轉 -90° ==========
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-32.1°, target=-121.0°, error=-88.9°
+current=-33.9°, target=-121.0°, error=-87.1°
+current=-34.2°, target=-121.0°, error=-86.8°
+current=-36.0°, target=-121.0°, error=-85.0°
+current=-37.8°, target=-121.0°, error=-83.2°
+current=-39.8°, target=-121.0°, error=-81.2°
+current=-41.6°, target=-121.0°, error=-79.4°
+current=-43.8°, target=-121.0°, error=-77.2°
+current=-45.4°, target=-121.0°, error=-75.6°
+current=-48.1°, target=-121.0°, error=-72.9°
+current=-51.7°, target=-121.0°, error=-69.3°
+current=-52.4°, target=-121.0°, error=-68.6°
+current=-54.0°, target=-121.0°, error=-67.0°
+current=-56.5°, target=-121.0°, error=-64.5°
+current=-58.8°, target=-121.0°, error=-62.2°
+current=-60.5°, target=-121.0°, error=-60.5°
+current=-62.4°, target=-121.0°, error=-58.6°
+current=-64.2°, target=-121.0°, error=-56.8°
+current=-65.7°, target=-121.0°, error=-55.3°
+current=-66.3°, target=-121.0°, error=-54.7°
+current=-68.2°, target=-121.0°, error=-52.8°
+current=-69.3°, target=-121.0°, error=-51.7°
+current=-70.6°, target=-121.0°, error=-50.4°
+current=-71.7°, target=-121.0°, error=-49.3°
+current=-73.4°, target=-121.0°, error=-47.6°
+current=-73.9°, target=-121.0°, error=-47.1°
+current=-75.5°, target=-121.0°, error=-45.5°
+current=-75.8°, target=-121.0°, error=-45.2°
+current=-77.5°, target=-121.0°, error=-43.5°
+current=-77.8°, target=-121.0°, error=-43.2°
+current=-77.8°, target=-121.0°, error=-43.2°
+current=-79.7°, target=-121.0°, error=-41.3°
+current=-79.9°, target=-121.0°, error=-41.1°
+current=-82.0°, target=-121.0°, error=-39.0°
+current=-83.0°, target=-121.0°, error=-38.0°
+current=-84.1°, target=-121.0°, error=-36.9°
+current=-86.0°, target=-121.0°, error=-35.0°
+current=-88.5°, target=-121.0°, error=-32.5°
+current=-90.1°, target=-121.0°, error=-30.9°
+current=-91.9°, target=-121.0°, error=-29.1°
+current=-93.9°, target=-121.0°, error=-27.0°
+current=-96.8°, target=-121.0°, error=-24.2°
+current=-98.7°, target=-121.0°, error=-22.3°
+current=-100.8°, target=-121.0°, error=-20.2°
+current=-102.2°, target=-121.0°, error=-18.8°
+current=-102.2°, target=-121.0°, error=-18.8°
+current=-105.8°, target=-121.0°, error=-15.2°
+current=-106.4°, target=-121.0°, error=-14.6°
+current=-108.3°, target=-121.0°, error=-12.7°
+current=-110.3°, target=-121.0°, error=-10.7°
+current=-111.4°, target=-121.0°, error=-9.6°
+current=-112.7°, target=-121.0°, error=-8.3°
+current=-114.3°, target=-121.0°, error=-6.7°
+current=-114.6°, target=-121.0°, error=-6.4°
+current=-114.6°, target=-121.0°, error=-6.4°
+current=-115.9°, target=-121.0°, error=-5.1°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-118.8°, target=-121.0°, error=-2.2°
+current=-119.0°, target=-121.0°, error=-2.0°
+current=-118.4°, target=-121.0°, error=-2.6°
+current=-117.2°, target=-121.0°, error=-3.8°
+current=-117.1°, target=-121.0°, error=-3.9°
+current=-117.2°, target=-121.0°, error=-3.8°
+current=-118.2°, target=-121.0°, error=-2.8°
+current=-119.0°, target=-121.0°, error=-2.0°
+Rotation finished
+[定位修正 C 旋轉後] 吻合度 0.53 → 0.60，位置差 0.052 m，角度差 -1.7°
+
+========== C → D ==========
+直線行駛到 D：距離 3.35 m，方向 -115.3°
+straight: 剩 3.35 m, 側向 +0.000 m, 車頭差 -9.9°, v=0.35, wz=+0.15
+straight: 剩 3.35 m, 側向 +0.000 m, 車頭差 -9.9°, v=0.35, wz=+0.15
+straight: 剩 3.26 m, 側向 -0.010 m, 車頭差 -5.0°, v=0.35, wz=+0.09
+straight: 剩 3.08 m, 側向 -0.021 m, 車頭差 -1.9°, v=0.35, wz=+0.05
+straight: 剩 2.89 m, 側向 -0.024 m, 車頭差 +0.4°, v=0.35, wz=+0.02
+straight: 剩 2.71 m, 側向 -0.018 m, 車頭差 +1.7°, v=0.35, wz=-0.01
+straight: 剩 2.53 m, 側向 -0.006 m, 車頭差 +1.7°, v=0.35, wz=-0.02
+straight: 剩 2.35 m, 側向 -0.001 m, 車頭差 +0.7°, v=0.35, wz=-0.01
+[定位修正 D 接近中] 吻合度 0.62 → 0.66，位置差 0.060 m，角度差 +1.0°
+straight: 剩 2.02 m, 側向 +0.006 m, 車頭差 +0.5°, v=0.35, wz=-0.01
+straight: 剩 1.82 m, 側向 +0.036 m, 車頭差 +1.0°, v=0.35, wz=-0.05
+straight: 剩 1.61 m, 側向 +0.064 m, 車頭差 +0.4°, v=0.35, wz=-0.08
+straight: 剩 1.43 m, 側向 +0.063 m, 車頭差 -1.6°, v=0.35, wz=-0.04
+straight: 剩 1.24 m, 側向 +0.054 m, 車頭差 -4.2°, v=0.35, wz=+0.00
+[定位修正 D 接近中 2] 吻合度 0.79 → 0.81，位置差 0.030 m，角度差 +0.3°
+straight: 剩 0.90 m, 側向 +0.023 m, 車頭差 -4.5°, v=0.35, wz=+0.04
+straight: 剩 0.70 m, 側向 +0.030 m, 車頭差 -1.6°, v=0.35, wz=-0.01
+straight: 剩 0.53 m, 側向 +0.030 m, 車頭差 -0.4°, v=0.35, wz=-0.03
+straight: 剩 0.33 m, 側向 +0.027 m, 車頭差 -1.6°, v=0.29, wz=-0.02
+straight: 剩 0.16 m, 側向 +0.019 m, 車頭差 -4.1°, v=0.19, wz=+0.03
+straight: 剩 0.07 m, 側向 +0.011 m, 車頭差 -5.1°, v=0.07, wz=+0.02
+straight: 剩 0.04 m, 側向 +0.009 m, 車頭差 -4.5°, v=0.03, wz=+0.01
+straight: 剩 0.04 m, 側向 +0.009 m, 車頭差 -4.5°, v=0.03, wz=+0.01
+straight: 剩 0.04 m, 側向 +0.008 m, 車頭差 -4.6°, v=0.03, wz=+0.01
+straight: 剩 0.02 m, 側向 +0.007 m, 車頭差 -4.0°, v=0.03, wz=+0.01
+到達 D：沿直線剩 +0.011 m，側向 +0.007 m，車頭差 -3.6°
+[定位修正 D] 吻合度 0.75 → 0.83，位置差 0.027 m，角度差 +2.0°
+停好後離 D 0.040 m
+前後差 +3.4 cm，沿車頭方向微調
+微調完成：前後還差 +1.2 cm
+微調後離 D 0.023 m
+車頭差 -4.2°，慢慢補轉到 -121.0°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-116.8°, target=-121.0°, error=-4.2°
+current=-118.6°, target=-121.0°, error=-2.4°
+current=-118.7°, target=-121.0°, error=-2.3°
+current=-118.7°, target=-121.0°, error=-2.3°
+current=-118.7°, target=-121.0°, error=-2.3°
+current=-118.7°, target=-121.0°, error=-2.3°
+current=-118.7°, target=-121.0°, error=-2.3°
+current=-118.9°, target=-121.0°, error=-2.1°
+current=-119.6°, target=-121.0°, error=-1.4°
+Rotation finished
+到達 D，按「繼續」或在終端機按 Enter 前往下一步
+
+========== D 原地旋轉 +180° ==========
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.7°, target=59.0°, error=-177.3°
+current=-123.9°, target=59.0°, error=-177.1°
+current=-124.5°, target=59.0°, error=-176.5°
+current=-125.1°, target=59.0°, error=-175.9°
+current=-126.3°, target=59.0°, error=-174.7°
+current=-128.6°, target=59.0°, error=-172.4°
+current=-130.0°, target=59.0°, error=-171.0°
+current=-132.6°, target=59.0°, error=-168.4°
+current=-134.9°, target=59.0°, error=-166.1°
+current=-137.8°, target=59.0°, error=-163.2°
+current=-140.5°, target=59.0°, error=-160.5°
+current=-143.6°, target=59.0°, error=-157.4°
+current=-146.3°, target=59.0°, error=-154.7°
+current=-148.0°, target=59.0°, error=-153.0°
+current=-151.4°, target=59.0°, error=-149.6°
+current=-153.0°, target=59.0°, error=-148.0°
+current=-155.7°, target=59.0°, error=-145.3°
+current=-156.8°, target=59.0°, error=-144.2°
+current=-158.0°, target=59.0°, error=-143.0°
+current=-160.2°, target=59.0°, error=-140.8°
+current=-161.7°, target=59.0°, error=-139.3°
+current=-163.8°, target=59.0°, error=-137.2°
+current=-165.5°, target=59.0°, error=-135.5°
+current=-166.2°, target=59.0°, error=-134.8°
+current=-167.1°, target=59.0°, error=-133.9°
+current=-168.5°, target=59.0°, error=-132.5°
+current=-169.0°, target=59.0°, error=-132.0°
+current=-169.6°, target=59.0°, error=-131.4°
+current=-170.6°, target=59.0°, error=-130.4°
+current=-171.0°, target=59.0°, error=-130.0°
+current=-171.7°, target=59.0°, error=-129.3°
+current=-172.0°, target=59.0°, error=-129.0°
+current=-173.0°, target=59.0°, error=-128.0°
+current=-173.2°, target=59.0°, error=-127.8°
+current=-174.3°, target=59.0°, error=-126.7°
+current=-175.4°, target=59.0°, error=-125.6°
+current=-177.0°, target=59.0°, error=-124.0°
+current=-178.3°, target=59.0°, error=-122.7°
+current=179.5°, target=59.0°, error=-120.5°
+current=177.6°, target=59.0°, error=-118.6°
+current=177.6°, target=59.0°, error=-118.6°
+current=175.7°, target=59.0°, error=-116.7°
+current=173.6°, target=59.0°, error=-114.6°
+current=170.3°, target=59.0°, error=-111.3°
+current=168.0°, target=59.0°, error=-109.0°
+current=165.6°, target=59.0°, error=-106.6°
+current=163.3°, target=59.0°, error=-104.3°
+current=162.8°, target=59.0°, error=-103.8°
+current=160.7°, target=59.0°, error=-101.7°
+current=158.1°, target=59.0°, error=-99.1°
+current=156.5°, target=59.0°, error=-97.5°
+current=154.8°, target=59.0°, error=-95.7°
+current=153.7°, target=59.0°, error=-94.7°
+current=152.4°, target=59.0°, error=-93.3°
+current=150.7°, target=59.0°, error=-91.7°
+current=149.4°, target=59.0°, error=-90.4°
+current=148.6°, target=59.0°, error=-89.6°
+current=147.1°, target=59.0°, error=-88.1°
+current=146.1°, target=59.0°, error=-87.1°
+current=144.9°, target=59.0°, error=-85.9°
+current=144.4°, target=59.0°, error=-85.4°
+current=142.3°, target=59.0°, error=-83.3°
+current=141.5°, target=59.0°, error=-82.5°
+current=140.5°, target=59.0°, error=-81.5°
+current=138.4°, target=59.0°, error=-79.4°
+current=138.4°, target=59.0°, error=-79.4°
+current=136.9°, target=59.0°, error=-77.8°
+current=136.0°, target=59.0°, error=-77.0°
+current=134.9°, target=59.0°, error=-75.9°
+current=132.4°, target=59.0°, error=-73.4°
+current=131.1°, target=59.0°, error=-72.1°
+current=128.7°, target=59.0°, error=-69.7°
+current=127.8°, target=59.0°, error=-68.8°
+current=126.2°, target=59.0°, error=-67.2°
+current=125.1°, target=59.0°, error=-66.0°
+current=123.1°, target=59.0°, error=-64.1°
+current=121.6°, target=59.0°, error=-62.6°
+current=119.3°, target=59.0°, error=-60.3°
+current=117.3°, target=59.0°, error=-58.3°
+current=116.1°, target=59.0°, error=-57.1°
+current=114.2°, target=59.0°, error=-55.2°
+current=113.5°, target=59.0°, error=-54.5°
+current=112.8°, target=59.0°, error=-53.8°
+current=112.0°, target=59.0°, error=-53.0°
+current=110.4°, target=59.0°, error=-51.4°
+current=108.8°, target=59.0°, error=-49.8°
+current=107.4°, target=59.0°, error=-48.4°
+current=106.0°, target=59.0°, error=-47.0°
+current=104.8°, target=59.0°, error=-45.8°
+current=103.8°, target=59.0°, error=-44.7°
+current=102.4°, target=59.0°, error=-43.4°
+current=100.9°, target=59.0°, error=-41.9°
+current=100.9°, target=59.0°, error=-41.9°
+current=99.2°, target=59.0°, error=-40.2°
+current=98.2°, target=59.0°, error=-39.2°
+current=96.2°, target=59.0°, error=-37.2°
+current=94.7°, target=59.0°, error=-35.7°
+current=93.8°, target=59.0°, error=-34.8°
+current=91.9°, target=59.0°, error=-32.9°
+current=89.5°, target=59.0°, error=-30.5°
+current=87.6°, target=59.0°, error=-28.6°
+current=87.0°, target=59.0°, error=-28.0°
+current=86.1°, target=59.0°, error=-27.0°
+current=84.2°, target=59.0°, error=-25.2°
+current=82.6°, target=59.0°, error=-23.6°
+current=80.8°, target=59.0°, error=-21.8°
+current=79.2°, target=59.0°, error=-20.2°
+current=77.9°, target=59.0°, error=-18.9°
+current=76.1°, target=59.0°, error=-17.1°
+current=75.0°, target=59.0°, error=-16.0°
+current=74.0°, target=59.0°, error=-15.0°
+current=72.2°, target=59.0°, error=-13.2°
+current=71.6°, target=59.0°, error=-12.6°
+current=69.9°, target=59.0°, error=-10.9°
+current=69.9°, target=59.0°, error=-10.9°
+current=68.0°, target=59.0°, error=-9.0°
+current=67.9°, target=59.0°, error=-8.9°
+current=66.4°, target=59.0°, error=-7.4°
+current=66.0°, target=59.0°, error=-7.0°
+current=66.0°, target=59.0°, error=-7.0°
+current=66.0°, target=59.0°, error=-7.0°
+current=66.0°, target=59.0°, error=-7.0°
+current=65.1°, target=59.0°, error=-6.0°
+current=64.2°, target=59.0°, error=-5.2°
+current=64.1°, target=59.0°, error=-5.1°
+current=64.1°, target=59.0°, error=-5.1°
+current=64.1°, target=59.0°, error=-5.1°
+current=64.1°, target=59.0°, error=-5.1°
+current=64.1°, target=59.0°, error=-5.1°
+current=64.1°, target=59.0°, error=-5.1°
+current=64.1°, target=59.0°, error=-5.1°
+current=64.1°, target=59.0°, error=-5.1°
+current=64.1°, target=59.0°, error=-5.1°
+current=64.1°, target=59.0°, error=-5.1°
+current=64.1°, target=59.0°, error=-5.1°
+current=64.1°, target=59.0°, error=-5.1°
+current=62.7°, target=59.0°, error=-3.6°
+current=62.4°, target=59.0°, error=-3.4°
+current=62.4°, target=59.0°, error=-3.4°
+current=62.4°, target=59.0°, error=-3.4°
+current=61.1°, target=59.0°, error=-2.1°
+current=60.5°, target=59.0°, error=-1.5°
+Rotation finished
+[定位修正 D 旋轉後] 吻合度 0.74 → 0.87，位置差 0.066 m，角度差 -3.0°
+
+========== D → C ==========
+直線行駛到 C：距離 3.28 m，方向 66.0°
+straight: 剩 3.28 m, 側向 +0.000 m, 車頭差 -15.5°, v=0.35, wz=+0.23
+straight: 剩 3.28 m, 側向 +0.000 m, 車頭差 -15.5°, v=0.35, wz=+0.23
+straight: 剩 3.19 m, 側向 -0.017 m, 車頭差 -6.8°, v=0.35, wz=+0.12
+straight: 剩 3.01 m, 側向 -0.026 m, 車頭差 -0.2°, v=0.35, wz=+0.03
+straight: 剩 2.83 m, 側向 -0.023 m, 車頭差 +0.1°, v=0.35, wz=+0.02
+straight: 剩 2.66 m, 側向 -0.021 m, 車頭差 -0.6°, v=0.35, wz=+0.03
+straight: 剩 2.47 m, 側向 -0.030 m, 車頭差 -1.4°, v=0.35, wz=+0.05
+straight: 剩 2.28 m, 側向 -0.039 m, 車頭差 -0.5°, v=0.35, wz=+0.05
+[定位修正 C 接近中] 吻合度 0.68 → 0.82，位置差 0.055 m，角度差 +1.8°
+straight: 剩 2.06 m, 側向 -0.032 m, 車頭差 +2.7°, v=0.35, wz=-0.01
+straight: 剩 1.84 m, 側向 -0.005 m, 車頭差 +4.2°, v=0.35, wz=-0.06
+straight: 剩 1.64 m, 側向 +0.021 m, 車頭差 +2.5°, v=0.35, wz=-0.06
+straight: 剩 1.47 m, 側向 +0.024 m, 車頭差 -0.4°, v=0.35, wz=-0.02
+straight: 剩 1.27 m, 側向 +0.019 m, 車頭差 -2.0°, v=0.35, wz=+0.01
+straight: 剩 1.10 m, 側向 +0.013 m, 車頭差 -1.7°, v=0.35, wz=+0.01
+[定位修正 C 接近中 2] 吻合度 0.62 → 0.70，位置差 0.045 m，角度差 +1.2°
+straight: 剩 0.92 m, 側向 +0.017 m, 車頭差 +0.4°, v=0.35, wz=-0.02
+straight: 剩 0.71 m, 側向 +0.043 m, 車頭差 +1.7°, v=0.35, wz=-0.07
+straight: 剩 0.53 m, 側向 +0.046 m, 車頭差 -0.1°, v=0.35, wz=-0.06
+straight: 剩 0.35 m, 側向 +0.041 m, 車頭差 -3.3°, v=0.30, wz=-0.01
+straight: 剩 0.18 m, 側向 +0.028 m, 車頭差 -6.0°, v=0.20, wz=+0.04
+straight: 剩 0.07 m, 側向 +0.016 m, 車頭差 -6.7°, v=0.08, wz=+0.03
+straight: 剩 0.05 m, 側向 +0.013 m, 車頭差 -6.0°, v=0.03, wz=+0.01
+straight: 剩 0.04 m, 側向 +0.012 m, 車頭差 -5.1°, v=0.03, wz=+0.01
+straight: 剩 0.04 m, 側向 +0.012 m, 車頭差 -4.4°, v=0.03, wz=+0.01
+straight: 剩 0.02 m, 側向 +0.010 m, 車頭差 -3.7°, v=0.03, wz=+0.01
+straight: 剩 0.01 m, 側向 +0.010 m, 車頭差 -3.9°, v=0.03, wz=+0.01
+到達 C：沿直線剩 +0.009 m，側向 +0.010 m，車頭差 -3.6°
+[定位修正 C] 吻合度 0.45 → 0.61，位置差 0.070 m，角度差 +3.8°
+停好後離 C 0.084 m
+前後差 +4.3 cm，沿車頭方向微調
+微調完成：前後還差 +1.0 cm
+微調後離 C 0.073 m
+車頭差 -9.3°，慢慢補轉到 59.0°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=68.3°, target=59.0°, error=-9.3°
+current=67.3°, target=59.0°, error=-8.3°
+current=67.2°, target=59.0°, error=-8.2°
+current=67.2°, target=59.0°, error=-8.2°
+current=66.1°, target=59.0°, error=-7.1°
+current=66.1°, target=59.0°, error=-7.1°
+current=66.1°, target=59.0°, error=-7.1°
+current=65.6°, target=59.0°, error=-6.6°
+current=64.6°, target=59.0°, error=-5.6°
+current=64.1°, target=59.0°, error=-5.1°
+current=64.1°, target=59.0°, error=-5.1°
+current=63.9°, target=59.0°, error=-4.9°
+current=62.2°, target=59.0°, error=-3.2°
+current=62.2°, target=59.0°, error=-3.1°
+current=61.3°, target=59.0°, error=-2.3°
+current=61.3°, target=59.0°, error=-2.3°
+current=59.6°, target=59.0°, error=-0.6°
+Rotation finished
+到達 C，按「繼續」或在終端機按 Enter 前往下一步
+
+========== C 原地旋轉 +90° ==========
+current=57.2°, target=149.0°, error=91.9°
+current=57.2°, target=149.0°, error=91.9°
+current=57.2°, target=149.0°, error=91.9°
+current=57.2°, target=149.0°, error=91.9°
+current=57.2°, target=149.0°, error=91.9°
+current=57.2°, target=149.0°, error=91.9°
+current=57.2°, target=149.0°, error=91.9°
+current=57.2°, target=149.0°, error=91.9°
+current=57.2°, target=149.0°, error=91.9°
+current=57.2°, target=149.0°, error=91.9°
+current=57.2°, target=149.0°, error=91.9°
+current=57.2°, target=149.0°, error=91.9°
+current=57.2°, target=149.0°, error=91.9°
+current=57.2°, target=149.0°, error=91.9°
+current=57.2°, target=149.0°, error=91.9°
+current=57.2°, target=149.0°, error=91.9°
+current=58.0°, target=149.0°, error=91.0°
+current=58.1°, target=149.0°, error=90.9°
+current=58.1°, target=149.0°, error=90.9°
+current=60.1°, target=149.0°, error=88.9°
+current=62.0°, target=149.0°, error=87.0°
+current=63.6°, target=149.0°, error=85.4°
+current=66.3°, target=149.0°, error=82.7°
+current=67.6°, target=149.0°, error=81.4°
+current=70.9°, target=149.0°, error=78.1°
+current=72.9°, target=149.0°, error=76.1°
+current=75.2°, target=149.0°, error=73.9°
+current=77.9°, target=149.0°, error=71.2°
+current=80.0°, target=149.0°, error=69.0°
+current=82.1°, target=149.0°, error=66.9°
+current=83.9°, target=149.0°, error=65.1°
+current=85.8°, target=149.0°, error=63.2°
+current=87.0°, target=149.0°, error=62.0°
+current=89.2°, target=149.0°, error=59.9°
+current=91.6°, target=149.0°, error=57.4°
+current=92.6°, target=149.0°, error=56.4°
+current=94.8°, target=149.0°, error=54.2°
+current=96.1°, target=149.0°, error=52.9°
+current=97.3°, target=149.0°, error=51.7°
+current=98.6°, target=149.0°, error=50.4°
+current=100.2°, target=149.0°, error=48.8°
+current=101.4°, target=149.0°, error=47.6°
+current=102.5°, target=149.0°, error=46.5°
+current=103.6°, target=149.0°, error=45.4°
+current=105.2°, target=149.0°, error=43.8°
+current=106.4°, target=149.0°, error=42.6°
+current=107.3°, target=149.0°, error=41.7°
+current=108.8°, target=149.0°, error=40.2°
+current=109.4°, target=149.0°, error=39.6°
+current=111.5°, target=149.0°, error=37.5°
+current=112.2°, target=149.0°, error=36.8°
+current=113.8°, target=149.0°, error=35.2°
+current=115.6°, target=149.0°, error=33.4°
+current=117.2°, target=149.0°, error=31.8°
+current=118.5°, target=149.0°, error=30.5°
+current=120.5°, target=149.0°, error=28.5°
+current=121.8°, target=149.0°, error=27.2°
+current=123.0°, target=149.0°, error=26.0°
+current=125.0°, target=149.0°, error=24.1°
+current=127.0°, target=149.0°, error=22.0°
+current=129.1°, target=149.0°, error=19.9°
+current=130.7°, target=149.0°, error=18.3°
+current=132.3°, target=149.0°, error=16.7°
+current=133.3°, target=149.0°, error=15.7°
+current=135.2°, target=149.0°, error=13.8°
+current=136.0°, target=149.0°, error=13.0°
+current=137.3°, target=149.0°, error=11.7°
+current=139.2°, target=149.0°, error=9.8°
+current=139.9°, target=149.0°, error=9.1°
+current=141.4°, target=149.0°, error=7.6°
+current=142.2°, target=149.0°, error=6.8°
+current=142.8°, target=149.0°, error=6.2°
+current=143.2°, target=149.0°, error=5.8°
+current=144.1°, target=149.0°, error=4.9°
+current=144.2°, target=149.0°, error=4.8°
+current=145.3°, target=149.0°, error=3.7°
+current=146.3°, target=149.0°, error=2.7°
+current=146.5°, target=149.0°, error=2.5°
+current=146.5°, target=149.0°, error=2.5°
+current=146.5°, target=149.0°, error=2.5°
+current=146.5°, target=149.0°, error=2.5°
+current=146.5°, target=149.0°, error=2.5°
+current=146.5°, target=149.0°, error=2.5°
+current=146.5°, target=149.0°, error=2.5°
+current=146.5°, target=149.0°, error=2.5°
+current=146.5°, target=149.0°, error=2.5°
+current=146.5°, target=149.0°, error=2.5°
+current=146.5°, target=149.0°, error=2.5°
+current=146.5°, target=149.0°, error=2.5°
+current=147.3°, target=149.0°, error=1.7°
+Rotation finished
+[定位修正 C 旋轉後] 吻合度 0.54 → 0.64，位置差 0.020 m，角度差 +2.5°
+[定位修正 C 旋轉後] AMCL 還沒套用新位置（等了 3 秒），繼續
+
+========== C → B ==========
+直線行駛到 B：距離 5.38 m，方向 154.7°
+straight: 剩 5.38 m, 側向 -0.000 m, 車頭差 -6.5°, v=0.35, wz=+0.10
+straight: 剩 5.38 m, 側向 -0.000 m, 車頭差 -6.5°, v=0.35, wz=+0.10
+straight: 剩 5.29 m, 側向 -0.004 m, 車頭差 -0.1°, v=0.35, wz=+0.01
+straight: 剩 5.11 m, 側向 -0.001 m, 車頭差 +0.2°, v=0.35, wz=-0.00
+straight: 剩 4.95 m, 側向 +0.009 m, 車頭差 -0.8°, v=0.35, wz=+0.00
+straight: 剩 4.78 m, 側向 +0.019 m, 車頭差 -0.6°, v=0.35, wz=-0.01
+straight: 剩 4.59 m, 側向 +0.043 m, 車頭差 +1.7°, v=0.35, wz=-0.07
+straight: 剩 4.42 m, 側向 +0.069 m, 車頭差 +1.9°, v=0.35, wz=-0.10
+straight: 剩 4.23 m, 側向 +0.073 m, 車頭差 -1.6°, v=0.35, wz=-0.06
+straight: 剩 4.06 m, 側向 +0.069 m, 車頭差 -5.5°, v=0.35, wz=+0.01
+straight: 剩 3.86 m, 側向 +0.051 m, 車頭差 -6.0°, v=0.35, wz=+0.04
+straight: 剩 3.69 m, 側向 +0.045 m, 車頭差 -3.1°, v=0.35, wz=-0.00
+straight: 剩 3.51 m, 側向 +0.048 m, 車頭差 -0.8°, v=0.35, wz=-0.04
+straight: 剩 3.33 m, 側向 +0.047 m, 車頭差 -1.2°, v=0.35, wz=-0.03
+straight: 剩 3.13 m, 側向 +0.043 m, 車頭差 -3.3°, v=0.35, wz=+0.00
+straight: 剩 2.96 m, 側向 +0.033 m, 車頭差 -4.4°, v=0.35, wz=+0.03
+straight: 剩 2.77 m, 側向 +0.028 m, 車頭差 -3.1°, v=0.35, wz=+0.02
+straight: 剩 2.58 m, 側向 +0.030 m, 車頭差 -0.6°, v=0.35, wz=-0.02
+straight: 剩 2.39 m, 側向 +0.027 m, 車頭差 -0.2°, v=0.35, wz=-0.03
+[定位修正 B 接近中] 吻合度 0.59 → 0.62，位置差 0.057 m，角度差 +0.0°
+straight: 剩 2.01 m, 側向 +0.019 m, 車頭差 -2.6°, v=0.35, wz=+0.02
+straight: 剩 1.80 m, 側向 -0.005 m, 車頭差 -3.3°, v=0.35, wz=+0.06
+straight: 剩 1.60 m, 側向 -0.026 m, 車頭差 -2.2°, v=0.35, wz=+0.06
+straight: 剩 1.41 m, 側向 -0.029 m, 車頭差 +0.2°, v=0.35, wz=+0.03
+straight: 剩 1.23 m, 側向 -0.025 m, 車頭差 +2.1°, v=0.35, wz=-0.00
+[定位修正 B 接近中 2] 吻合度 0.48 → 0.63，位置差 0.075 m，角度差 +2.3°
+straight: 剩 0.91 m, 側向 -0.012 m, 車頭差 +1.1°, v=0.35, wz=-0.00
+straight: 剩 0.71 m, 側向 +0.065 m, 車頭差 +1.6°, v=0.35, wz=-0.10
+straight: 剩 0.53 m, 側向 +0.081 m, 車頭差 -0.2°, v=0.35, wz=-0.11
+straight: 剩 0.36 m, 側向 +0.078 m, 車頭差 -2.4°, v=0.30, wz=-0.08
+straight: 剩 0.19 m, 側向 +0.067 m, 車頭差 -5.0°, v=0.21, wz=-0.03
+straight: 剩 0.08 m, 側向 +0.056 m, 車頭差 -6.6°, v=0.10, wz=-0.00
+straight: 剩 0.05 m, 側向 +0.052 m, 車頭差 -6.6°, v=0.03, wz=-0.00
+straight: 剩 0.05 m, 側向 +0.052 m, 車頭差 -6.3°, v=0.03, wz=-0.00
+straight: 剩 0.04 m, 側向 +0.051 m, 車頭差 -5.8°, v=0.03, wz=-0.00
+straight: 剩 0.02 m, 側向 +0.049 m, 車頭差 -6.0°, v=0.03, wz=-0.00
+到達 B：沿直線剩 +0.010 m，側向 +0.048 m，車頭差 -7.4°
+[定位修正 B] 吻合度 0.45 → 0.69，位置差 0.034 m，角度差 +3.0°
+停好後離 B 0.079 m
+到達 B，按「繼續」或在終端機按 Enter 前往下一步
+
+========== B → A ==========
+直線行駛到 A：距離 1.54 m，方向 149.8°
+[定位修正 A 接近中] 吻合度 0.71 → 0.72，位置差 0.015 m，角度差 -0.3°
+[定位修正 A 接近中] 差距在比對雜訊範圍內，不修正
+straight: 剩 1.54 m, 側向 -0.000 m, 車頭差 -1.0°, v=0.35, wz=+0.02
+straight: 剩 1.54 m, 側向 -0.000 m, 車頭差 -0.6°, v=0.35, wz=+0.01
+straight: 剩 1.45 m, 側向 -0.001 m, 車頭差 -0.3°, v=0.35, wz=+0.01
+straight: 剩 1.28 m, 側向 -0.002 m, 車頭差 -0.7°, v=0.35, wz=+0.01
+[定位修正 A 接近中 2] 吻合度 0.67 → 0.69，位置差 0.050 m，角度差 +0.0°
+straight: 剩 0.94 m, 側向 -0.001 m, 車頭差 +1.0°, v=0.35, wz=-0.01
+straight: 剩 0.73 m, 側向 +0.027 m, 車頭差 +0.9°, v=0.35, wz=-0.04
+straight: 剩 0.54 m, 側向 +0.033 m, 車頭差 -0.1°, v=0.35, wz=-0.04
+straight: 剩 0.37 m, 側向 +0.029 m, 車頭差 -2.2°, v=0.31, wz=-0.01
+straight: 剩 0.21 m, 側向 +0.020 m, 車頭差 -4.5°, v=0.22, wz=+0.03
+straight: 剩 0.09 m, 側向 +0.009 m, 車頭差 -5.4°, v=0.11, wz=+0.03
+straight: 剩 0.04 m, 側向 +0.005 m, 車頭差 -3.2°, v=0.03, wz=+0.01
+straight: 剩 0.04 m, 側向 +0.005 m, 車頭差 -3.9°, v=0.03, wz=+0.01
+straight: 剩 0.04 m, 側向 +0.005 m, 車頭差 -2.9°, v=0.03, wz=+0.01
+straight: 剩 0.03 m, 側向 +0.005 m, 車頭差 -3.1°, v=0.03, wz=+0.01
+到達 A：沿直線剩 +0.011 m，側向 +0.004 m，車頭差 -2.1°
+[定位修正 A] 吻合度 0.57 → 0.72，位置差 0.041 m，角度差 +2.3°
+停好後離 A 0.056 m
+前後差 +4.3 cm，沿車頭方向微調
+微調完成：前後還差 +1.1 cm
+微調後離 A 0.037 m
+車頭差 -3.2°，慢慢補轉到 149.0°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=152.2°, target=149.0°, error=-3.2°
+current=151.2°, target=149.0°, error=-2.2°
+current=150.2°, target=149.0°, error=-1.2°
+Rotation finished
+到達 A，按「繼續」或在終端機按 Enter 前往下一步
+任務完成
+收到 Ctrl+C，停止任務並關閉介面

@@ -1,0 +1,77 @@
+訊息記錄檔：/home/robotics/Downloads/rtab_ws_test/spin_tools/demo_logs/demo_20261127_180441.log
+連線到 Nav2 ...
+ScanMatcher: 收到地圖 463x334
+開始 任務一 A-B-C-D-C-B-A
+[定位修正 A] 吻合度 0.52 → 0.85，位置差 0.166 m，角度差 -1.0°
+出發位置離 A 0.9 cm，車頭 -29.3°
+到達 A，按「繼續」或在終端機按 Enter 前往下一步
+
+========== A → B ==========
+直線行駛到 B：距離 2.02 m，方向 -26.7°
+[定位修正 B 接近中] 吻合度 0.85 → 0.86，位置差 0.005 m，角度差 +0.2°
+[定位修正 B 接近中] 差距在比對雜訊範圍內，不修正
+straight: 剩 2.02 m, 側向 +0.000 m, 車頭差 -2.6°, v=0.35, wz=+0.03
+straight: 剩 2.02 m, 側向 +0.000 m, 車頭差 -2.6°, v=0.35, wz=+0.03
+straight: 剩 1.94 m, 側向 -0.003 m, 車頭差 -1.2°, v=0.35, wz=+0.01
+straight: 剩 1.76 m, 側向 -0.005 m, 車頭差 -0.7°, v=0.35, wz=+0.00
+straight: 剩 1.58 m, 側向 -0.007 m, 車頭差 -0.6°, v=0.35, wz=+0.00
+straight: 剩 1.40 m, 側向 -0.008 m, 車頭差 +0.2°, v=0.35, wz=-0.01
+straight: 剩 1.21 m, 側向 -0.006 m, 車頭差 +0.8°, v=0.35, wz=-0.02
+[定位修正 B 接近中 2] 吻合度 0.67 → 0.75，位置差 0.074 m，角度差 +0.8°
+straight: 剩 0.89 m, 側向 +0.001 m, 車頭差 +0.8°, v=0.35, wz=-0.03
+straight: 剩 0.69 m, 側向 +0.069 m, 車頭差 +1.2°, v=0.35, wz=-0.14
+straight: 剩 0.50 m, 側向 +0.078 m, 車頭差 -1.1°, v=0.35, wz=-0.18
+straight: 剩 0.31 m, 側向 +0.066 m, 車頭差 -6.6°, v=0.28, wz=-0.10
+straight: 剩 0.17 m, 側向 +0.044 m, 車頭差 -10.6°, v=0.19, wz=-0.01
+straight: 剩 0.07 m, 側向 +0.024 m, 車頭差 -13.3°, v=0.08, wz=+0.03
+straight: 剩 0.04 m, 側向 +0.017 m, 車頭差 -13.7°, v=0.03, wz=+0.02
+straight: 剩 0.04 m, 側向 +0.016 m, 車頭差 -12.8°, v=0.03, wz=+0.01
+straight: 剩 0.02 m, 側向 +0.013 m, 車頭差 -11.3°, v=0.03, wz=+0.01
+到達 B：沿直線剩 +0.011 m，側向 +0.011 m，車頭差 -9.8°
+[定位修正 B] 吻合度 0.69 → 0.70，位置差 0.030 m，角度差 +0.0°
+[定位修正 B] 改善不明顯，不修正
+[定位修正 B] 沿用行駛中的位置估計
+停好後離 B 0.029 m
+車頭差 +7.2°，慢慢補轉到 -29.8°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-36.9°, target=-29.8°, error=7.1°
+current=-36.2°, target=-29.8°, error=6.4°
+current=-37.1°, target=-29.8°, error=7.3°
+current=-36.0°, target=-29.8°, error=6.2°
+current=-36.0°, target=-29.8°, error=6.2°
+current=-37.0°, target=-29.8°, error=7.2°
+current=-36.1°, target=-29.8°, error=6.3°
+current=-36.0°, target=-29.8°, error=6.2°
+current=-36.9°, target=-29.8°, error=7.1°
+current=-36.4°, target=-29.8°, error=6.6°
+current=-35.9°, target=-29.8°, error=6.1°
+current=-36.2°, target=-29.8°, error=6.4°
+current=-36.0°, target=-29.8°, error=6.2°
+current=-35.1°, target=-29.8°, error=5.3°
+current=-35.1°, target=-29.8°, error=5.3°
+current=-34.7°, target=-29.8°, error=4.9°
+current=-34.2°, target=-29.8°, error=4.4°
+current=-34.2°, target=-29.8°, error=4.4°
+current=-34.2°, target=-29.8°, error=4.4°
+current=-33.2°, target=-29.8°, error=3.4°
+current=-33.2°, target=-29.8°, error=3.4°
+current=-32.3°, target=-29.8°, error=2.5°
+current=-31.7°, target=-29.8°, error=1.9°
+Rotation finished
+到達 B，按「繼續」或在終端機按 Enter 前往下一步
+收到 Ctrl+C，停止任務並關閉介面
+已停止

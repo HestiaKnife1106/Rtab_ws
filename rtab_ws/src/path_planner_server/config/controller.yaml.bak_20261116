@@ -1,0 +1,201 @@
+controller_server:
+  ros__parameters:
+    controller_frequency: 20.0
+    costmap_update_timeout: 0.30
+    min_x_velocity_threshold: 0.001
+    min_y_velocity_threshold: 0.5
+    min_theta_velocity_threshold: 0.001
+    failure_tolerance: 0.3
+    progress_checker_plugins: ["progress_checker"]
+    goal_checker_plugins: ["general_goal_checker"] # "precise_goal_checker"
+    controller_plugins: ["FollowPath"]
+    use_realtime_priority: false
+
+    # Progress checker parameters
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.1   # 原本 0.5
+      movement_time_allowance: 20.0   # 原本 10.0
+    # Goal checker parameters
+    #precise_goal_checker:
+    #  plugin: "nav2_controller::SimpleGoalChecker"
+    #  xy_goal_tolerance: 0.25
+    #  yaw_goal_tolerance: 0.25
+    #  stateful: True
+    general_goal_checker:
+      stateful: True
+      plugin: "nav2_controller::SimpleGoalChecker"
+      xy_goal_tolerance: 0.15 # 原本 0.25 → 0.10；0.10 時 RPP 偶爾會從目標旁邊擦過去再繞回來。最後的精確靠近改由 path.py 的 fine_approach 負責
+      yaw_goal_tolerance: 0.05 # 原本 0.18（約 10°）；改成約 3°
+    FollowPath:
+      # RotationShim 包 Regulated Pure Pursuit（RPP）。原本用 MPPI，路徑往右彎時 MPPI 會自己往左偏
+      # （spin_test10，costmap 乾淨也一樣），改用照路徑幾何走的 RPP。
+      # 原本的 MPPI 設定存在同資料夾的 controller_mppi.yaml，要換回去就把它改名成 controller.yaml 再 build。
+      plugin: "nav2_rotation_shim_controller::RotationShimController"
+      primary_controller: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      # ---- RotationShim ----
+      rotate_to_goal_heading: true        # 進到 xy_goal_tolerance 內就停下來原地轉到終點朝向
+      rotate_to_heading_angular_vel: 0.6  # 最高原地轉速；接近目標時會依 max_angular_accel 自動減速（min_wz_filter 已拿掉，不會再被補回 0.6）
+      max_angular_accel: 1.0              # RotationShim 和 RPP 共用這個參數
+      angular_dist_threshold: 0.785       # 出發時車頭跟路徑差超過 45° 才先原地轉正
+      angular_disengage_threshold: 0.3925 # 轉到差 22.5° 內就交回給 RPP
+      forward_sampling_distance: 0.5
+      use_path_orientations: false        # 不能用 true：Jazzy 的 RotationShim 會拿 odom 的車頭朝向直接跟 map 的路徑朝向比，沒換座標系，
+                                          # odom 跟 map 差多少度就誤以為要轉多少度（spin_test14 出發前先轉約 150°）
+      rotate_to_heading_once: true        # 同一個目標只在出發時轉正一次
+      simulate_ahead_time: 1.0
+      closed_loop: false                  # true 會用 odom 速度加速，車子沒動就卡在 0.05 rad/s
+      # ---- RPP ----
+      desired_linear_vel: 0.25            # 原本 0.15（跟 MPPI 的 vx_max 一樣）；RPP 接近終點會自己減速，可以加快
+      lookahead_dist: 0.8                 # 原本 0.5；0.25 m/s 時 0.5 會左右擺（spin_test13 C→D 約 8°、每 2.6 秒一次），放遠一點比較穩
+      min_lookahead_dist: 0.5             # 原本 0.3
+      max_lookahead_dist: 1.0             # 原本 0.9
+      lookahead_time: 1.5
+      use_velocity_scaled_lookahead_dist: false
+      transform_tolerance: 0.1
+      approach_velocity_scaling_dist: 0.6 # 離終點 0.6 m 開始減速
+      min_approach_linear_velocity: 0.03  # Tracer 約 0.02 m/s 才會動，不能再低
+      use_regulated_linear_velocity_scaling: true
+      regulated_linear_scaling_min_radius: 0.9  # 轉彎半徑小於 0.9 m 時減速
+      regulated_linear_scaling_min_speed: 0.05
+      use_cost_regulated_linear_velocity_scaling: false
+      cost_scaling_dist: 0.3
+      cost_scaling_gain: 1.0
+      inflation_cost_scaling_factor: 5.0  # 跟 local costmap 的 cost_scaling_factor 一致
+      use_collision_detection: true       # 前方 1 秒內會撞就停下來（RPP 不會自己繞，靠規劃器重新規劃）
+      max_allowed_time_to_collision_up_to_carrot: 1.0
+      use_fixed_curvature_lookahead: false
+      curvature_lookahead_dist: 0.8       # 原本 0.6；跟 lookahead_dist 一致
+      use_rotate_to_heading: false        # 原地轉向交給 RotationShim
+      rotate_to_heading_min_angle: 0.785
+      allow_reversing: true               # Smac（Reeds-Shepp）會規劃倒車段，RPP 要能照著倒車
+      max_robot_pose_search_dist: 10.0
+      interpolate_curvature_after_goal: false
+      use_cancel_deceleration: false
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      update_frequency: 5.0
+      publish_frequency: 2.0
+      global_frame: odom # original: map
+      robot_base_frame: base_link
+      use_sim_time: False
+      rolling_window: true
+      width: 5 # x-axis of the robot # orignal: 48
+      height: 5 # y-axis of the robot # original: 3
+      resolution: 0.05
+      robot_radius: 0.25
+      footprint: "[[0.25, 0.25], [0.25, -0.25], [-0.25, -0.25], [-0.25, 0.25]]"
+      footprint_padding: 0.0005
+      # 只用 lidar 避障。要讓相機參與避障，在 voxel_layer 後面加回 "stvl_layer"（下面的設定有保留）
+      plugins: ["static_layer", "voxel_layer", "inflation_layer"]
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 5.0
+        # 原本 0.4；在窄通道會把車一直往遠離牆的一側推。global costmap 仍保持 0.4，讓規劃路徑走中間。
+        # 小於車身外接圓半徑 0.354 m，MPPI 會改用完整 footprint 做碰撞檢查（會有警告，但功能正常）。
+        inflation_radius: 0.15
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_topic: /map
+        map_subscribe_transient_local: true
+      voxel_layer:
+        plugin: "nav2_costmap_2d::VoxelLayer"
+        enabled: True
+        publish_voxel_map: False  # 原本 True；STVL 也發布 /local_costmap/voxel_grid（型態不同），避免衝突
+        origin_z: 0.0
+        z_resolution: 0.0625  # 原本 0.05 × 16 = 0.8 m，桌面高度附近容易被切掉；改成 0.0625 × 16 = 1.0 m
+        z_voxels: 16          # VoxelLayer 上限是 16
+        max_obstacle_height: 2.0
+        mark_threshold: 0
+        observation_sources: scan  # 只放 lidar；相機移到下面的 stvl_layer
+        observation_persistence: 5  # How long to store messages in a buffer to add to costmap before removing them (s).
+        scan:
+            topic: /scan
+            max_obstacle_height: 2.0
+            clearing: True
+            marking: True
+            data_type: "LaserScan"
+            raytrace_max_range: 3.0
+            raytrace_min_range: 0.0
+            obstacle_max_range: 2.5
+            obstacle_min_range: 0.0
+      # 相機避障（STVL）：雷達裝在 0.71 m 高、幾乎水平掃描，看不到薄桌面，靠相機補這個死角。
+      # 原本相機放在 voxel_layer，偶爾閃一下的雜訊會被標成障礙物而且清不掉；
+      # STVL 的標記會隨時間消失，相機視野內沒再看到的格子消失得更快。
+      stvl_layer:
+        plugin: "spatio_temporal_voxel_layer/SpatioTemporalVoxelLayer"
+        enabled: true
+        voxel_decay: 5.0            # 秒；離開相機視野（例如太近、在視野下方）的障礙物記住 5 秒
+        decay_model: 0              # 0 = 線性
+        voxel_size: 0.05
+        track_unknown_space: true
+        mark_threshold: 0
+        update_footprint_enabled: true
+        combination_method: 1       # 1 = 跟其他層取最大值
+        origin_z: 0.0
+        publish_voxel_map: true     # RViz 用 PointCloud2 顯示 /local_costmap/voxel_grid，可看到相機標的點
+        transform_tolerance: 0.2
+        mapping_mode: false
+        map_save_duration: 60.0
+        observation_sources: camera_mark camera_clear
+        camera_mark:
+          data_type: PointCloud2
+          topic: /camera/camera/depth/color/points
+          marking: true
+          clearing: false
+          obstacle_range: 1.6          # 相機要 1.7 m 外才看得到地板，1.6 就不會把地板標成障礙物
+          min_obstacle_height: 0.2     # 相機量到的地板高度在 +0.10～+0.20
+          max_obstacle_height: 0.85    # 原本 1.0；相機前方約 0.5 m、0.85～0.90 m 高會固定出現假點。一般桌面約 0.72～0.76 m，仍偵測得到
+          expected_update_rate: 0.0
+          observation_persistence: 0.0 # 每次更新只用最新一幀，偶爾閃一下的雜訊比較少被標到
+          inf_is_valid: false
+          filter: "passthrough"
+          voxel_min_points: 0          # 不用：實測雜訊每格點數（最多 14）比真實物體（中位數 6）還多
+          clear_after_reading: true
+        camera_clear:
+          data_type: PointCloud2
+          topic: /camera/camera/depth/color/points
+          marking: false
+          clearing: true
+          min_z: 0.1                   # 視野錐的近端（m）
+          max_z: 2.5                   # 視野錐的遠端（m）
+          horizontal_fov_angle: 1.22   # 實測 70°
+          vertical_fov_angle: 0.77     # 實測 44°
+          decay_acceleration: 15.0     # 視野內沒再看到的格子約 0.8 秒消失；真實物體會一直被重新標記
+          model_type: 0                # 0 = 深度相機
+      # voxel_layer:
+      #   plugin: "nav2_costmap_2d::VoxelLayer"
+      #   enabled: True
+      #   publish_voxel_map: True
+      #   origin_z: 0.0
+      #   z_resolution: 0.05
+      #   z_voxels: 16
+      #   max_obstacle_height: 2.0
+      #   mark_threshold: 0
+      #   observation_sources: pointcloud
+      #   pointcloud:
+      #       topic: /velodyne_points
+      #       max_obstacle_height: 2.0
+      #       clearing: True
+      #       marking: True
+      #       raytrace_max_range: 3.0
+      #       raytrace_min_range: 0.0
+      #       obstacle_max_range: 2.5
+      #       obstacle_min_range: 0.0
+      #       data_type: "PointCloud2"
+      always_send_full_costmap: True
+
+  # Not included in course
+  # local_costmap_client:
+  #   ros__parameters:
+  #     use_sim_time: False
+  # local_costmap_rclcpp_node:
+  #   ros__parameters:
+  #     use_sim_time: False
+
+  # Not included in course
+# controller_server_rclcpp_node:
+#   ros__parameters:
+#     use_sim_time: False

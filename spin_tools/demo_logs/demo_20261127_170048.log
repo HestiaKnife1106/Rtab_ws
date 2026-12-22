@@ -1,0 +1,194 @@
+訊息記錄檔：/home/robotics/Downloads/rtab_ws_test/spin_tools/demo_logs/demo_20261127_170048.log
+連線到 Nav2 ...
+ScanMatcher: 收到地圖 463x334
+開始 任務一 A-B-C-D-C-B-A
+[定位修正 A] 吻合度 0.85 → 0.86，位置差 0.020 m，角度差 +0.2°
+[定位修正 A] 改善不明顯，不修正
+到達 A，按「繼續」或在終端機按 Enter 前往下一步
+
+========== A → B ==========
+直線行駛到 B：距離 1.69 m，方向 -29.7°
+[定位修正 B 接近中] 吻合度 0.85 → 0.85，位置差 0.007 m，角度差 +0.2°
+[定位修正 B 接近中] 差距在比對雜訊範圍內，不修正
+straight: 剩 1.69 m, 側向 +0.000 m, 車頭差 +0.1°, v=0.35, wz=-0.02
+straight: 剩 1.69 m, 側向 +0.000 m, 車頭差 +0.1°, v=0.35, wz=-0.02
+straight: 剩 1.59 m, 側向 -0.001 m, 車頭差 -0.6°, v=0.35, wz=-0.00
+straight: 剩 1.40 m, 側向 -0.001 m, 車頭差 +0.6°, v=0.35, wz=-0.02
+straight: 剩 1.23 m, 側向 +0.002 m, 車頭差 +1.6°, v=0.35, wz=-0.04
+[定位修正 B 接近中 2] 吻合度 0.59 → 0.74，位置差 0.030 m，角度差 -2.2°
+straight: 剩 0.92 m, 側向 +0.010 m, 車頭差 +0.6°, v=0.35, wz=-0.04
+straight: 剩 0.73 m, 側向 +0.013 m, 車頭差 -3.0°, v=0.35, wz=+0.01
+straight: 剩 0.56 m, 側向 +0.002 m, 車頭差 -4.1°, v=0.35, wz=+0.05
+straight: 剩 0.36 m, 側向 -0.009 m, 車頭差 -1.7°, v=0.31, wz=+0.03
+straight: 剩 0.21 m, 側向 -0.009 m, 車頭差 +1.1°, v=0.22, wz=-0.01
+straight: 剩 0.10 m, 側向 -0.006 m, 車頭差 +2.9°, v=0.12, wz=-0.03
+straight: 剩 0.05 m, 側向 -0.003 m, 車頭差 +3.0°, v=0.03, wz=-0.01
+straight: 剩 0.04 m, 側向 -0.003 m, 車頭差 +3.2°, v=0.03, wz=-0.01
+straight: 剩 0.03 m, 側向 -0.003 m, 車頭差 +2.1°, v=0.03, wz=-0.01
+straight: 剩 0.02 m, 側向 -0.002 m, 車頭差 +1.6°, v=0.03, wz=-0.00
+到達 B：沿直線剩 +0.011 m，側向 -0.002 m，車頭差 +1.8°
+[定位修正 B] 吻合度 0.65 → 0.74，位置差 0.034 m，角度差 -1.5°
+停好後離 B 0.041 m
+車頭差 -2.7°，慢慢補轉到 -31.0°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.3°, target=-31.0°, error=-2.7°
+current=-28.7°, target=-31.0°, error=-2.3°
+current=-29.4°, target=-31.0°, error=-1.6°
+Rotation finished
+到達 B，按「繼續」或在終端機按 Enter 前往下一步
+已停止
+開始 任務一 A-B-C-D-C-B-A
+[定位修正 A] 吻合度 0.78 → 0.83，位置差 0.065 m，角度差 +1.2°
+到達 A，按「繼續」或在終端機按 Enter 前往下一步
+
+========== A → B ==========
+直線行駛到 B：距離 1.71 m，方向 -29.9°
+[定位修正 B 接近中] 吻合度 0.85 → 0.86，位置差 0.011 m，角度差 +0.0°
+[定位修正 B 接近中] 差距在比對雜訊範圍內，不修正
+straight: 剩 1.71 m, 側向 +0.000 m, 車頭差 +0.8°, v=0.35, wz=-0.03
+straight: 剩 1.71 m, 側向 +0.000 m, 車頭差 +0.8°, v=0.35, wz=-0.03
+straight: 剩 1.61 m, 側向 +0.001 m, 車頭差 +1.2°, v=0.35, wz=-0.04
+straight: 剩 1.43 m, 側向 +0.002 m, 車頭差 -1.4°, v=0.35, wz=+0.00
+straight: 剩 1.24 m, 側向 -0.007 m, 車頭差 -2.8°, v=0.35, wz=+0.03
+[定位修正 B 接近中 2] 吻合度 0.71 → 0.81，位置差 0.065 m，角度差 +0.0°
+straight: 剩 0.90 m, 側向 -0.008 m, 車頭差 +4.1°, v=0.35, wz=-0.07
+straight: 剩 0.66 m, 側向 +0.045 m, 車頭差 +5.1°, v=0.35, wz=-0.17
+straight: 剩 0.46 m, 側向 +0.058 m, 車頭差 +0.9°, v=0.35, wz=-0.18
+straight: 剩 0.29 m, 側向 +0.050 m, 車頭差 -6.4°, v=0.27, wz=-0.05
+straight: 剩 0.15 m, 側向 +0.026 m, 車頭差 -11.2°, v=0.17, wz=+0.04
+straight: 剩 0.06 m, 側向 +0.009 m, 車頭差 -12.1°, v=0.06, wz=+0.04
+straight: 剩 0.04 m, 側向 +0.004 m, 車頭差 -10.2°, v=0.03, wz=+0.01
+straight: 剩 0.03 m, 側向 +0.002 m, 車頭差 -8.9°, v=0.03, wz=+0.01
+straight: 剩 0.02 m, 側向 +0.001 m, 車頭差 -7.2°, v=0.03, wz=+0.00
+straight: 剩 0.01 m, 側向 -0.001 m, 車頭差 -6.2°, v=0.03, wz=+0.00
+到達 B：沿直線剩 +0.011 m，側向 -0.001 m，車頭差 -6.7°
+[定位修正 B] 吻合度 0.65 → 0.75，位置差 0.029 m，角度差 -1.8°
+停好後離 B 0.001 m
+車頭差 +6.8°，慢慢補轉到 -31.0°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.8°, target=-31.0°, error=6.8°
+current=-37.3°, target=-31.0°, error=6.3°
+current=-36.8°, target=-31.0°, error=5.8°
+current=-36.8°, target=-31.0°, error=5.8°
+current=-36.8°, target=-31.0°, error=5.8°
+current=-36.8°, target=-31.0°, error=5.8°
+current=-36.8°, target=-31.0°, error=5.8°
+current=-36.0°, target=-31.0°, error=5.0°
+current=-35.8°, target=-31.0°, error=4.9°
+current=-35.8°, target=-31.0°, error=4.9°
+current=-35.8°, target=-31.0°, error=4.9°
+current=-35.0°, target=-31.0°, error=4.0°
+current=-34.8°, target=-31.0°, error=3.8°
+current=-34.0°, target=-31.0°, error=3.0°
+current=-33.3°, target=-31.0°, error=2.3°
+current=-31.8°, target=-31.0°, error=0.8°
+Rotation finished
+到達 B，按「繼續」或在終端機按 Enter 前往下一步
+
+========== B → C ==========
+直線行駛到 C：距離 5.26 m，方向 -26.2°
+straight: 剩 5.26 m, 側向 +0.000 m, 車頭差 -3.2°, v=0.35, wz=+0.05
+straight: 剩 5.26 m, 側向 +0.000 m, 車頭差 -3.2°, v=0.35, wz=+0.05
+straight: 剩 5.17 m, 側向 -0.006 m, 車頭差 -3.8°, v=0.35, wz=+0.06
+straight: 剩 4.99 m, 側向 -0.014 m, 車頭差 +1.1°, v=0.35, wz=-0.00
+straight: 剩 4.82 m, 側向 -0.029 m, 車頭差 +4.1°, v=0.35, wz=-0.03
+straight: 剩 4.66 m, 側向 -0.034 m, 車頭差 +2.5°, v=0.35, wz=-0.00
+straight: 剩 4.48 m, 側向 -0.031 m, 車頭差 -1.0°, v=0.35, wz=+0.05
+straight: 剩 4.30 m, 側向 -0.033 m, 車頭差 -0.6°, v=0.35, wz=+0.04
+straight: 剩 4.14 m, 側向 -0.026 m, 車頭差 +3.1°, v=0.35, wz=-0.02
+straight: 剩 3.93 m, 側向 +0.018 m, 車頭差 +5.6°, v=0.35, wz=-0.10
+straight: 剩 3.71 m, 側向 +0.062 m, 車頭差 +4.0°, v=0.35, wz=-0.13
+straight: 剩 3.53 m, 側向 +0.066 m, 車頭差 -1.1°, v=0.35, wz=-0.05
+straight: 剩 3.37 m, 側向 +0.056 m, 車頭差 -5.2°, v=0.35, wz=+0.02
+straight: 剩 3.19 m, 側向 +0.039 m, 車頭差 -5.2°, v=0.35, wz=+0.04
+straight: 剩 3.01 m, 側向 +0.028 m, 車頭差 -2.7°, v=0.35, wz=+0.01
+straight: 剩 2.84 m, 側向 +0.024 m, 車頭差 -1.3°, v=0.35, wz=-0.01
+straight: 剩 2.66 m, 側向 +0.034 m, 車頭差 -1.0°, v=0.35, wz=-0.02
+straight: 剩 2.50 m, 側向 +0.047 m, 車頭差 -2.2°, v=0.35, wz=-0.02
+straight: 剩 2.32 m, 側向 +0.043 m, 車頭差 -3.3°, v=0.35, wz=+0.00
+[定位修正 C 接近中] 吻合度 0.59 → 0.68，位置差 0.098 m，角度差 -0.8°
+straight: 剩 2.03 m, 側向 +0.045 m, 車頭差 -2.0°, v=0.35, wz=-0.03
+straight: 剩 1.81 m, 側向 +0.073 m, 車頭差 -1.2°, v=0.35, wz=-0.08
+straight: 剩 1.59 m, 側向 +0.099 m, 車頭差 -2.3°, v=0.35, wz=-0.09
+straight: 剩 1.41 m, 側向 +0.087 m, 車頭差 -5.0°, v=0.35, wz=-0.03
+straight: 剩 1.22 m, 側向 +0.066 m, 車頭差 -7.4°, v=0.35, wz=+0.03
+[定位修正 C 接近中 2] 吻合度 0.59 → 0.62，位置差 0.053 m，角度差 -1.0°
+straight: 剩 0.91 m, 側向 +0.028 m, 車頭差 -4.7°, v=0.35, wz=+0.02
+straight: 剩 0.70 m, 側向 +0.059 m, 車頭差 -2.2°, v=0.35, wz=-0.07
+straight: 剩 0.51 m, 側向 +0.055 m, 車頭差 -2.7°, v=0.35, wz=-0.10
+straight: 剩 0.34 m, 側向 +0.043 m, 車頭差 -5.1°, v=0.29, wz=-0.07
+straight: 剩 0.17 m, 側向 +0.024 m, 車頭差 -8.2°, v=0.19, wz=+0.00
+straight: 剩 0.08 m, 側向 +0.009 m, 車頭差 -9.8°, v=0.09, wz=+0.03
+straight: 剩 0.04 m, 側向 +0.002 m, 車頭差 -9.2°, v=0.03, wz=+0.01
+straight: 剩 0.03 m, 側向 +0.001 m, 車頭差 -9.5°, v=0.03, wz=+0.01
+straight: 剩 0.02 m, 側向 -0.000 m, 車頭差 -8.5°, v=0.03, wz=+0.01
+到達 C：沿直線剩 +0.011 m，側向 -0.002 m，車頭差 -7.5°
+[定位修正 C] 吻合度 0.47 → 0.57，位置差 0.063 m，角度差 -1.2°
+停好後離 C 0.065 m
+車頭差 +3.1°，慢慢補轉到 -31.0°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-34.1°, target=-31.0°, error=3.1°
+current=-33.7°, target=-31.0°, error=2.7°
+current=-33.0°, target=-31.0°, error=2.0°
+Rotation finished
+到達 C，按「繼續」或在終端機按 Enter 前往下一步
+收到 Ctrl+C，停止任務並關閉介面
+已停止

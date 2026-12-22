@@ -1,0 +1,41 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/home/robotics/rtab_ws/install/tracer_msgs/include/**",
+        "/home/robotics/rtab_ws/install/ros2_aruco_interfaces/include/**",
+        "/home/robotics/robot_ws/install/xarm_planner/include/**",
+        "/home/robotics/robot_ws/install/xarm_gazebo/include/**",
+        "/home/robotics/robot_ws/install/xarm_controller/include/**",
+        "/home/robotics/robot_ws/install/xarm_api/include/**",
+        "/home/robotics/robot_ws/install/xarm_msgs/include/**",
+        "/home/robotics/robot_ws/install/udp_driver/include/**",
+        "/home/robotics/robot_ws/install/tracer_msgs/include/**",
+        "/home/robotics/robot_ws/install/tm_msgs/include/**",
+        "/home/robotics/robot_ws/install/techman_robot_msgs/include/**",
+        "/home/robotics/robot_ws/install/serial_driver/include/**",
+        "/home/robotics/robot_ws/install/realsense_gazebo_plugin/include/**",
+        "/home/robotics/robot_ws/install/navigation_interfaces/include/**",
+        "/home/robotics/robot_ws/install/lslidar_msgs/include/**",
+        "/home/robotics/robot_ws/install/io_context/include/**",
+        "/home/robotics/robot_ws/install/image_geometry/include/**",
+        "/home/robotics/robot_ws/install/grpr2f85_ifaces/include/**",
+        "/home/robotics/ros2_ws/install/tracer_msgs/include/**",
+        "/opt/ros/humble/include/**",
+        "/home/robotics/rtab_ws/src/tracer_ros2/tracer_base/include/**",
+        "/home/robotics/rtab_ws/src/ugv_sdk/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}

@@ -1,0 +1,4 @@
+<launch>
+  <!-- Share the known working Python launch configuration. -->
+  <include file="$(find-pkg-share tracer_base)/launch/sensor.launch.py"/>
+</launch>

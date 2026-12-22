@@ -1,0 +1,37 @@
+collision_monitor:
+  ros__parameters:
+    base_frame_id: "base_link"
+    odom_frame_id: "odom"
+    cmd_vel_in_topic: "cmd_vel_filtered"
+    cmd_vel_out_topic: "cmd_vel"
+    state_topic: "collision_monitor_state"
+    transform_tolerance: 0.2
+    source_timeout: 1.0
+    base_shift_correction: True
+    stop_pub_timeout: 2.0
+    # Polygons represent zone around the robot for "stop", "slowdown" and "limit" action types,
+    # and robot footprint for "approach" action type.
+    polygons: ["FootprintApproach"]
+    FootprintApproach:
+      type: "polygon"
+      action_type: "approach"
+      footprint_topic: "local_costmap/published_footprint"
+      time_before_collision: 1.2
+      simulation_time_step: 0.1
+      min_points: 6
+      visualize: False
+      enabled: True
+    observation_sources: ["scan"]  # 只用 lidar。要加回相機改成 ["scan", "camera"]，並把 camera 的 enabled 改回 True
+    scan:
+      type: "scan"
+      topic: "scan"
+      min_height: 0.15
+      max_height: 2.0
+      enabled: True
+    # 相機點雲：補雷達看不到的桌面等高度障礙
+    camera:
+      type: "pointcloud"
+      topic: "/camera/camera/depth/color/points"
+      min_height: 0.2   # 原本 0.1；相機量到的地板高度在 +0.10～+0.20，0.1 會把地板當成障礙物
+      max_height: 1.0
+      enabled: False  # 目前只用 lidar 避障

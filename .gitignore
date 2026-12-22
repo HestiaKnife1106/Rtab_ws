@@ -1,0 +1,20 @@
+# ROS2 build 產生的檔案（colcon build 會重新產生）
+rtab_ws/build/
+rtab_ws/install/
+rtab_ws/log/
+rtab_ws/src/build/
+rtab_ws/src/install/
+rtab_ws/src/log/
+__pycache__/
+*.pyc
+
+# 錄影檔（ros2 bag），太大
+spin_test*/
+rtab_ws/bags/
+
+# 壓縮備份檔
+*.zip
+*.rar
+
+# 超過 GitHub 100 MB 單檔上限
+rtab_ws/map/rtabmap.db

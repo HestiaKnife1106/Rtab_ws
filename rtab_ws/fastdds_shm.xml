@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  加大 Fast DDS 共享記憶體區塊。
+  VLP-16 點雲一筆約 640 KB，超過預設 512 KB 的區塊，會改走 UDP 切片；
+  best-effort 的訂閱者（pointcloud_to_laserscan）只要掉一片就整筆丟失，
+  導致 /scan 只剩 1~2 Hz，collision_monitor 因資料過期而讓車子停下。
+  使用方式：export FASTRTPS_DEFAULT_PROFILES_FILE=<此檔案路徑>
+  發布端和訂閱端的 terminal 都必須設定。
+-->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <transport_descriptors>
+    <transport_descriptor>
+      <transport_id>shm_large</transport_id>
+      <type>SHM</type>
+      <segment_size>20971520</segment_size>
+    </transport_descriptor>
+    <transport_descriptor>
+      <transport_id>udp_default</transport_id>
+      <type>UDPv4</type>
+    </transport_descriptor>
+  </transport_descriptors>
+
+  <participant profile_name="ros2_large_shm" is_default_profile="true">
+    <rtps>
+      <useBuiltinTransports>false</useBuiltinTransports>
+      <userTransports>
+        <transport_id>shm_large</transport_id>
+        <transport_id>udp_default</transport_id>
+      </userTransports>
+    </rtps>
+  </participant>
+</profiles>

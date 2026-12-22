@@ -1,0 +1,153 @@
+投影片「1.1 Introduction: ROS2 Navigation Framework (1/2-2/2) - Code」用的程式片段
+每一段對應投影片上的一個方框，只截重要的幾行。檔案路徑都是從 rtab_ws/src/ 開始。
+
+======================================================================
+1. 2D/3D Sensors
+======================================================================
+
+【Odometry  odom_t】   tracer_ros2/tracer_base/launch/tracer_base.launch.py
+----------------------------------------------------------------------
+Node(package='tracer_base', executable='tracer_base_node',
+     parameters=[{'port_name': 'can0',          # 透過 CAN 讀輪子編碼器
+                  'odom_frame': 'odom',
+                  'base_frame': 'base_link',
+                  'odom_topic_name': 'odom'}])  # 發布 /odom 和 TF odom→base_link
+
+【3D LiDAR  p_t】   tracer_ros2/tracer_base/launch/sensor.launch.py
+----------------------------------------------------------------------
+velodyne_launch = IncludeLaunchDescription(        # VLP-16：發布 /velodyne_points（3D 點雲）
+    'velodyne-all-nodes-VLP16-launch.py')           #         和 /velodyne_scan（單圈 2D scan）
+tf_velodyne = Node(package='tf2_ros', executable='static_transform_publisher',
+    # x, y, z, yaw, pitch, roll, parent, child
+    arguments=['0.0', '0.0', '0.71', '6.28', '0.0', '0.0', 'base_link', 'velodyne'])
+
+【RGB-D Camera  I_t】   tracer_ros2/tracer_base/launch/sensor.launch.py
+----------------------------------------------------------------------
+realsense_launch = IncludeLaunchDescription('realsense2_camera/rs_launch.py',
+    launch_arguments={'align_depth.enable': 'true',            # 深度對齊彩色
+                      'rgb_camera.color_profile': '1920,1080,30',
+                      'depth_module.depth_profile': '1280,720,30',
+                      'pointcloud.enable': 'true'})
+tf_camera = Node(package='tf2_ros', executable='static_transform_publisher',
+    arguments=['0.25', '0.0', '0.82', '0.0', '0.0', '0.0', 'base_link', 'camera_link'])
+
+
+======================================================================
+2. SLAM using RTAB-Map（只用來建圖）
+======================================================================
+
+【2.2 Global Map M Creation：1) Node Creation】   tracer_ros2/tracer_base/launch/rtb.xml
+----------------------------------------------------------------------
+<arg name="rgb_topic"   value="/camera/camera/color/image_raw"/>             <!-- I_t -->
+<arg name="depth_topic" value="/camera/camera/aligned_depth_to_color/image_raw"/>
+<arg name="scan_topic"  value="/velodyne_scan"/>                             <!-- p_t -->
+<arg name="odom_topic"  value="/odom"/>                                      <!-- odom_t -->
+<arg name="RGBD/LinearUpdate"  value="0.5"/>   <!-- 走 0.5 m 新增一個 node n_i -->
+<arg name="RGBD/AngularUpdate" value="0.5"/>   <!-- 或轉 0.5 rad（約 29°） -->
+
+【2.2 2) Graph Optimization（Loop Closure）】   rtb.xml
+----------------------------------------------------------------------
+<arg name="Kp/DetectorStrategy" value="2"/>    <!-- ORB 特徵 f_t，用來找 loop closure -->
+<arg name="Kp/MaxFeatures"      value="500"/>
+<arg name="Vis/MinInliers"      value="15"/>   <!-- 至少 15 個特徵吻合才接受 loop closure -->
+<arg name="Reg/Strategy"        value="2"/>    <!-- 0=Visual, 1=ICP, 2=Visual+ICP -->
+<arg name="RGBD/OptimizeFromGraphEnd" value="true"/>
+
+【2.2 3) Global Map Assembling  M(g(n))】   rtb.xml
+----------------------------------------------------------------------
+<arg name="Grid/Sensor"            value="0"/>    <!-- 用 lidar scan 產生 occupancy grid -->
+<arg name="Grid/MaxGroundHeight"   value="-0.3"/>
+<arg name="Grid/MaxObstacleHeight" value="1.0"/>
+# 建好後存成 rtab_ws/RTABMAP/rtabmap.yaml（解析度 0.05 m），導航時由 map_server 載入：
+Node(package='nav2_map_server', executable='map_server',
+     parameters=[{'yaml_filename': '.../RTABMAP/rtabmap.yaml'}])
+
+【2.1 Robot Pose Localization：1) LiDAR Localization  pose^l_t】
+----------------------------------------------------------------------
+# (a) AMCL：path_planner_server/config/amcl_config.yaml
+amcl:
+  ros__parameters:
+    scan_topic: /velodyne_scan                                # p_t
+    robot_model_type: "nav2_amcl::DifferentialMotionModel"    # odom_t（差速輪）
+    laser_model_type: "likelihood_field"
+    max_particles: 8000
+
+# (b) 到點後用 scan 直接對地圖比對，修正 AMCL 的偏差：navigatethroughposes/path.py
+bx, by, byaw, base, best = match_scan_to_map(
+    m.dist, m.ox, m.oy, m.res, P, x, y, yaw, sigma=RELOC_SIGMA)   # 搜尋最吻合的 (x, y, θ)
+msg = PoseWithCovarianceStamped()                                  # 送 /initialpose 修正 AMCL
+msg.pose.pose.position.x, msg.pose.pose.position.y = bx, by
+
+（2) Visual Localization：目前導航定位只用 lidar，相機影像只在建圖時用來做 loop closure。）
+
+
+======================================================================
+3. Navigation Control using ROS2 Navigation
+======================================================================
+
+【3.1 1) Navigate to the i-th given Checkpoint c_i(x, y, θ)】   navigatethroughposes/path.py
+----------------------------------------------------------------------
+WAYPOINTS = {                       # Checkpoint c_i 的地圖座標 (x, y)
+    "A": (-3.6300,  0.0830),
+    "B": (-1.9349, -0.7592),
+    "C": ( 2.8345, -3.1670),
+    "D": ( 1.3065, -6.1210),
+}
+MISSIONS = {"1": {"steps": (        # A→B→C→D→C→B→A
+    ("move", "B", 0), ("move", "C", 0), ("rotate", "C", -90),
+    ("move", "D", 0), ("rotate", "D", 180), ("move", "C", 0),
+    ("rotate", "C", 90), ("move", "B", 0), ("move", "A", 0))}}
+
+【3.1 2) Global Path Planning  Path(c_i)】   path_planner_server/config/planner_server.yaml
+----------------------------------------------------------------------
+planner_server:
+  ros__parameters:
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_smac_planner::SmacPlannerHybrid"
+      motion_model_for_search: "REEDS_SHEPP"   # 可前進、可倒車
+      minimum_turning_radius: 0.2
+      tolerance: 0.5
+# path.py 送出目標點，由 planner 規劃 Path(c_i)：
+goal = create_pose(navigator, x, y, math.sin(yaw / 2.0), math.cos(yaw / 2.0))
+navigator.goToPose(goal)
+
+【3.2 Local Path Planning using Local Path Planner】   path_planner_server/config/controller.yaml
+----------------------------------------------------------------------
+FollowPath:
+  plugin: "nav2_rotation_shim_controller::RotationShimController"
+  primary_controller: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+  desired_linear_vel: 0.25
+  lookahead_dist: 0.8
+  use_collision_detection: true        # 前方 1 秒內會撞就停
+local_costmap:                          # 用 lidar /scan 標記動態障礙物
+  plugins: ["static_layer", "voxel_layer", "inflation_layer"]
+  voxel_layer: {observation_sources: scan, scan: {topic: /scan}}
+
+【3.3 Navigation - Controller（Linear Velocity v_t, Angular Velocity w_t）】   path.py
+----------------------------------------------------------------------
+def straight_cmd(ex, ey, eth, remaining, lookahead):
+    # pure pursuit：追直線前方 L 的點，算出曲率 κ
+    L = max(STRAIGHT_MIN_LOOKAHEAD, min(lookahead, STRAIGHT_LOOKAHEAD))
+    lx, ly = rotate(L, -ey, -eth)                    # 目標點轉到車子座標
+    kappa = 2.0 * ly / (lx * lx + ly * ly)
+    # v_t：最高 0.35 m/s，接近終點依減速度降下來 v = sqrt(2·a·d)
+    v = min(STRAIGHT_MAX_VX, math.sqrt(2.0 * STRAIGHT_DECEL * remaining))
+    wz = kappa * v                                   # w_t = κ · v_t
+    return v, wz
+
+tw = Twist(); tw.linear.x = v; tw.angular.z = wz
+cmd_pub.publish(tw)                                  # 發布到 /cmd_vel_nav → 底盤
+
+【if (i == 5 (end))：NO → i = i+1，YES → END】   path.py execute_mission()
+----------------------------------------------------------------------
+for action, point, angle_deg in mission["steps"]:   # 依序走每個 checkpoint c_i
+    if action == "rotate":
+        rotate_to_yaw(navigator, tf_buffer, target_yaw=travel_yaw)
+    elif action == "move":
+        ok, _, _, blocked = drive_straight(navigator, tf_buffer, x, y, label=point)
+        if blocked:                                   # 被擋住 → 交給 Nav2 規劃繞路
+            detour_with_nav2(navigator, tf_buffer, x, y, travel_yaw, label=point)
+        relocalize(navigator, tf_buffer, label=point) # 到點後用 lidar 修正位置
+    current_point = point                             # i = i + 1
+return True                                           # 最後一步走完（回到 A）→ END
